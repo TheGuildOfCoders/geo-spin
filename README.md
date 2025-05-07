@@ -11,3 +11,103 @@ Currently, two official plugins are available:
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 # geo-spin
+
+
+# Domain Modeling
+1. Core App Concept Summary
+**Goal:** Build a travel globe app that fetches travel-related info using public APIs and displays interactive globe-based features (e.g., weather, destination info, travel ideas).
+ **Tech Stack:** React (Bootstrap for UI), external APIs (weather, destinations, etc.), backend (Node.js + Express )
+
+ 2. Domain Model: Main Entities
+*Useren*
+id: String (UUID)
+username: String
+email: String
+preferences: Object (e.g., preferred climate, interests)
+favorites: Array of Destination IDs
+recentSearches: Array of Search objects
+
+
+*Destination*
+id: String
+name: String
+country: String
+region: String
+coordinates: Object (lat, long)
+description: String
+tags: Array (e.g., beach, mountain, city)
+weather: Object (temp, humidity, etc.)
+travelTips: String
+
+
+*Search*
+id: String
+userId: String 
+query: String
+date: Date
+results: Array of Destination IDs
+
+
+*Weather*
+id: String
+locationId: String
+temperature: Number
+condition: String
+forecast: Array (next few days)
+retrievedAt: Date
+
+
+*Activity / Attraction*
+id: String
+destinationId: String
+name: String
+type: String (e.g., Museum, Hiking, Market)
+description: String
+costEstimate: Number
+
+TravelAPI (External Data Reference)
+Source: e.g., Travel Briefing, OpenWeather, REST Countries
+Data includes: weather, visa requirements, safety, currency, etc.
+
+ 3. Entity Relationships
+User ↔ Search: One-to-Many
+User ↔ Favorites Destinations: Many-to-Many
+Search ↔ Destination: Many-to-Many
+Destination ↔ Weather: One-to-One
+Destination ↔ Activity: One-to-Many
+
+ 4. Frontend-to-Backend Connection
+*Globe Map UI (Frontend):*
+Connects to: Destination (location, name, coordinates)
+Displays: real-time Weather, click-to-view Activity list
+
+*Search Bar (Frontend):*
+Posts to: /search endpoint
+Receives: List of Destination matches
+
+
+*Navbar Options:*
+Weather Checker → /weather/:destinationId
+Explore Activities → /activities/:destinationId
+My Favorites → /users/:userId/favorites
+
+*API Middleware (Backend):*
+\external API calls into backend entities (e.g., format weather or destination info for frontend)
+
+ 5. Methods / Functions Overview
+*Backend*
+getDestinationsByTag(tag)
+getDestinationDetails(id)
+getWeatherByDestination(id)
+getUserFavorites(userId)
+addFavorite(userId, destinationId)
+searchDestinations(query)
+getActivities(destinationId)
+
+
+*Frontend*
+handleSearchInputChange()
+handleGlobeClick(destinationId)
+fetchWeather(destinationId)
+addToFavorites(destinationId)
+loadActivities(destinationId)
