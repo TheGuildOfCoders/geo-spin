@@ -1,5 +1,8 @@
 # Software Requirements
 
+**Figma**
+Used for designing and displaying wireframe desgin
+
 **Frontend Technologies:**
 **React.js**
 The core framework for building the user interface.
@@ -136,4 +139,7 @@ Usability refers to how easy and intuitive the app is for users to navigate and 
 
 2. Performance
 Performance refers to how quickly and efficiently the app responds to user actions. For GeoSpin, this means minimizing the time it takes for the globe to load, reducing lag when rotating the globe, and ensuring fast API responses for weather, attractions, and facts. This will be managed by optimizing image sizes, using efficient API request methods, and leveraging browser caching where possible. Fast load times and smooth interactions are critical to keeping users engaged and satisfied.
+
+**Figma**
+https://www.figma.com/board/soVCIcm1ANiH5bFY57jpJW/Globe-project?node-id=0-1&t=2PjUzbdU5u5d92l0-1 
 
