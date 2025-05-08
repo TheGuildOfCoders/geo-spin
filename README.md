@@ -10,10 +10,38 @@ Currently, two official plugins are available:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
 # geo-spin
 
+## **User Stories:**
+*User Story 1:* Explore via Interactive Globe
+As a user,
+ I want to rotate and click on a globe to select a location,
+ so that I can view information like current weather, tourist attractions, and interesting facts about that place.
 
-# Domain Modeling
+*User Story 2:* Navigate with Sidebar Menu
+As a user,
+ I want to use the sidebar to filter between Home, Weather, Attractions, and Facts,
+ so that I can view only the type of information I’m interested in or see a “No info found” message when unavailable.
+
+
+*User Story 3:* Search by Location Name
+As a user,
+ I want to use a search bar to look up a specific location by name,
+ so that I can get the same details (weather, attraction, fact) without using the globe.
+
+*User Story 4:* Access External Travel Resources
+As a user,
+ I want to see links to external travel sites when viewing location info,
+ so that I can explore travel options or plan trips more easily.
+
+*User Story 5:* Learn About the App and Its Tech
+As a user,
+ I want to navigate to an About page and see a footer with GitHub, LinkedIn, and logos of the programming languages used,
+ so that I understand who built the app and what technologies were involved.
+
+## **Domain Modeling**
 1. Core App Concept Summary
 **Goal:** Build a travel globe app that fetches travel-related info using public APIs and displays interactive globe-based features (e.g., weather, destination info, travel ideas).
  **Tech Stack:** React (Bootstrap for UI), external APIs (weather, destinations, etc.), backend (Node.js + Express )
@@ -85,7 +113,6 @@ Displays: real-time Weather, click-to-view Activity list
 Posts to: /search endpoint
 Receives: List of Destination matches
 
-
 *Navbar Options:*
 Weather Checker → /weather/:destinationId
 Explore Activities → /activities/:destinationId
@@ -103,7 +130,6 @@ getUserFavorites(userId)
 addFavorite(userId, destinationId)
 searchDestinations(query)
 getActivities(destinationId)
-
 
 *Frontend*
 handleSearchInputChange()
