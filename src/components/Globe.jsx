@@ -21,7 +21,7 @@ const GlobeComponent = () => {
 
         // Add base globe layer
         const globe = Globe()
-            .globeImageUrl('./earth-blue-marble.jpg')
+        .globeImageUrl('/eath-day.jpg')
             .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png');
         scene.add(globe);
 

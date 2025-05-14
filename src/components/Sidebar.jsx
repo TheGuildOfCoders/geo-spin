@@ -1,15 +1,17 @@
-import Nav from 'react-bootstrap/Nav';
-import './Sidebar.css';
+import React from 'react';
+import './Sidebar.css';  // Import Sidebar styles
 
-function Sidebar() {
+const Sidebar = () => {
     return (
-        <Nav defaultActiveKey="/" className="sidebar flex-column">
-            <Nav.Link href="/">Home</Nav.Link>
-            <Nav.Link href="/weather">Weather</Nav.Link>
-            <Nav.Link href="/attractions">Attractions</Nav.Link>
-            <Nav.Link href="/facts">Interesting Facts</Nav.Link>
-            <Nav.Link href="/about">About</Nav.Link>
-        </Nav>
+        <div className="sidebar">
+            {/* Add your sidebar content here */}
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/location/:id">Locations</a>
+            <a href="/weather">Weather</a>
+            <a href="/attractions">Attractions</a>
+            <a href="/facts">Facts</a>
+        </div>
     );
 }
 

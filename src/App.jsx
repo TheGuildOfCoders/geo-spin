@@ -1,3 +1,4 @@
+// App.jsx
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
@@ -7,44 +8,39 @@ import WeatherPage from './pages/WeatherPage';
 import AttractionsPage from './pages/AttractionsPage';
 import FactsPage from './pages/FactsPage';
 import Sidebar from './components/Sidebar';
+import { Footer } from './components/Footer';
 import './App.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Badge from "react-bootstrap/Badge";
+
 
 function App() {
     const [locations, setLocations] = useState([]);
 
     useEffect(() => {
-        // Fetch location data from the backend API
         fetch('http://localhost:3001/api/locations')
             .then((response) => response.json())
-            .then((data) => {
-                // Process the data and set it to state
-                setLocations(data);
-            })
-            .catch((error) => {
-                console.error('Error fetching location data:', error);
-            });
+            .then((data) => setLocations(data))
+            .catch((error) => console.error('Error fetching location data:', error));
     }, []);
 
     return (
         <Router>
-            <div>
-                <Sidebar />
-                <div style={{ marginLeft: '250px', padding: '20px' }}>
-                    <Routes>
-                        <Route
-                            path="/"
-                            element={<HomePage locations={locations} />}
-                        />
-                        <Route path="/about" element={<AboutPage />} />
-                        <Route
-                            path="/location/:id"
-                            element={<LocationDetails locations={locations} />}
-                        />
-                        <Route path="/weather" element={<WeatherPage />} />
-                        <Route path="/attractions" element={<AttractionsPage />} />
-                        <Route path="/facts" element={<FactsPage />} />
-                    </Routes>
+            <div className="app-container">
+                <div className="main-wrapper">
+                    <Sidebar />
+                    <div className="main-content">
+                        <Routes>
+                            <Route path="/" element={<HomePage locations={locations} />} />
+                            <Route path="/about" element={<AboutPage />} />
+                            <Route path="/location/:id" element={<LocationDetails locations={locations} />} />
+                            <Route path="/weather" element={<WeatherPage />} />
+                            <Route path="/attractions" element={<AttractionsPage />} />
+                            <Route path="/facts" element={<FactsPage />} />
+                        </Routes>
+                    </div>
                 </div>
+                <Footer />
             </div>
         </Router>
     );
