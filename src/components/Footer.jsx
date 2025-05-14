@@ -9,11 +9,8 @@ import Badge from 'react-bootstrap/Badge';
 export const Footer = () => {
     return (
         <footer className="custom-footer">
-            <Container>
+            <Container fluid>
                 <Row>
-                    <Col md={6} className="footer-text">
-                        <p>© 2024 The Guild of Coders. All rights reserved.</p>
-                    </Col>
                     <Col md={6} className="footer-social-links">
                         <div className="social-links">
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer">
@@ -23,6 +20,8 @@ export const Footer = () => {
                                 <Icon icon={linkedinIcon} />
                             </a>
                         </div>
+                    </Col>
+                    <Col md={6} className="footer-badges">
                         <div className="tech-badges">
                             <Badge bg="primary" className="tech-badge">HTML</Badge>
                             <Badge bg="info" className="tech-badge">CSS</Badge>
@@ -30,6 +29,11 @@ export const Footer = () => {
                             <Badge bg="success" className="tech-badge">React</Badge>
                             <Badge bg="secondary" className="tech-badge">Vite</Badge>
                         </div>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col className="footer-text">
+                        <p>© 2024 The Guild of Coders. All rights reserved.</p>
                     </Col>
                 </Row>
             </Container>

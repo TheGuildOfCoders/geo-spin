@@ -1,14 +1,15 @@
 /* App.css */
 .app-container {
   display: flex;
-  min-height: 100vh;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 /* Sidebar and main content wrapper */
 .main-wrapper {
   display: flex;
   flex-grow: 1;
+  width: 100%; /* Make sure this is 100% */
 }
 
 /* Sidebar */
@@ -27,22 +28,26 @@
 
 /* Main content */
 .main-content {
-  margin-left: 250px;
-  flex-grow: 1;
-  padding: 20px;
-  overflow-x: hidden;
+    margin-left: 250px; /* Account for sidebar */
+    flex-grow: 1;
+    padding: 20px;
+    overflow-x: hidden;
+    padding-bottom: 20px; /* Ensure space for footer */
+    width: 100%;
+    max-width: calc(100% - 250px); /* Make it responsive */
 }
+
 
 /* Footer */
 footer {
-  background: #333;
-  color: #f1f1f1;
+  background: #004466; 
+  color: lightgrey;
   text-align: center;
   padding: 20px;
   width: 100%;
   position: relative;
-  bottom: 0;
   z-index: 0;
+  flex-shrink: 0;
 }
 
 /* Sidebar Links */
@@ -61,5 +66,10 @@ footer {
 .sidebar a:hover {
   color: #00ff7f; /* Light green glow */
   text-shadow: 0 0 8px #00ff7f;
+}
+
+.weather-container {
+    width: 100%;
+    margin: 0 auto;
 }
 

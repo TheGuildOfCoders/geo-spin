@@ -1,7 +1,16 @@
-import React from 'react';
+// src/pages/WeatherPage.jsx
+import React, { useState } from 'react';
+import Weather from '../components/Weather';
 
-function WeatherPage() {
-    return <h1>Weather Information</h1>;
-}
+const WeatherPage = () => {
+    const [location, setLocation] = useState("New York");  // Default location
+
+    return (
+        <div>
+            <h2>Weather Page</h2>
+            <Weather location={location} />
+        </div>
+    );
+};
 
 export default WeatherPage;
