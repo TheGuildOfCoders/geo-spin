@@ -1,57 +1,76 @@
+// src/components/Weather.jsx
+
 import React, { useEffect, useState } from 'react';
-import { Container, Card } from 'react-bootstrap';
 import './Weather.css';
 
 const Weather = ({ location }) => {
     const [weatherData, setWeatherData] = useState([]);
-    const [searchLocation, setSearchLocation] = useState(location || "New York");
-    const WEATHER_API_KEY = "9ccc0b5541ed4d5c8869a08a8162e263";
+    const [displayedLocation, setDisplayedLocation] = useState({ name: "", lat: "", lon: "" });
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetchWeather(searchLocation);
-    }, [searchLocation]);
+        if (location) fetchWeather(location);
+    }, [location]);
 
-    const fetchWeather = async (city) => {
+    const fetchWeather = async (locationName) => {
+        setLoading(true);
+        setError(null);
         try {
-            const response = await fetch(
-                `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=imperial&appid=${WEATHER_API_KEY}`
+            // Fetch coordinates from Geoapify
+            const geoRes = await fetch(
+                `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(locationName)}&apiKey=${import.meta.env.VITE_GEOAPIFY_API_KEY}`
             );
-            const data = await response.json();
+            const geoData = await geoRes.json();
+            const { lat, lon } = geoData.features[0].properties;
 
-            // Extract the weather data for the next 5 days (every 24 hours)
-            const dailyData = data.list.filter((_, index) => index % 8 === 0);
-            setWeatherData(dailyData);
-        } catch (error) {
-            console.error("Error fetching weather data:", error);
+            // Fetch weather from Weatherbit
+            const weatherRes = await fetch(
+                `https://api.weatherbit.io/v2.0/forecast/daily?lat=${lat}&lon=${lon}&key=${import.meta.env.VITE_WEATHER_API_KEY}`
+            );
+            if (!weatherRes.ok) throw new Error("Failed to fetch weather data");
+
+            const weatherData = await weatherRes.json();
+
+            // Parse weather data
+            const parsedWeather = weatherData.data.map(day => ({
+                date: day.datetime,
+                forecast: day.weather.description,
+                temperature: day.temp,
+                minTemp: day.min_temp,
+                maxTemp: day.max_temp,
+                humidity: day.rh,
+                windSpeed: day.wind_spd
+            }));
+
+            setWeatherData(parsedWeather);
+            setDisplayedLocation({ name: locationName, lat, lon });
+        } catch (err) {
+            console.error(err);
+            setError(err.message);
+            setWeatherData([]);
+            setDisplayedLocation({ name: "", lat: "", lon: "" });
+        } finally {
+            setLoading(false);
         }
-    };
-
-    const handleSearch = (e) => {
-        e.preventDefault();
-        fetchWeather(searchLocation);
     };
 
     return (
         <div className="weather-container">
-            <h3>Weather Forecast</h3>
-            <form onSubmit={handleSearch}>
-                <input
-                    type="text"
-                    placeholder="Enter city name"
-                    value={searchLocation}
-                    onChange={(e) => setSearchLocation(e.target.value)}
-                />
-                <button type="submit">Search</button>
-            </form>
+            <h3>Weather for {displayedLocation.name}</h3>
+
+            {loading && <p>Loading weather data...</p>}
+            {error && <p style={{ color: 'red' }}>Error: {error}</p>}
 
             <div className="weather-cards">
                 {weatherData.map((day, index) => (
                     <div key={index} className="weather-card">
-                        <h4>{new Date(day.dt_txt).toLocaleDateString()}</h4>
-                        <p>{day.weather[0].description}</p>
-                        <p>Temp: {day.main.temp}°F</p>
-                        <p>Humidity: {day.main.humidity}%</p>
-                        <p>Wind: {day.wind.speed} mph</p>
+                        <h4>{new Date(day.date).toLocaleDateString()}</h4>
+                        <p>{day.forecast}</p>
+                        <p>Temp: {day.temperature}°F</p>
+                        <p>Min: {day.minTemp}°F | Max: {day.maxTemp}°F</p>
+                        <p>Humidity: {day.humidity}%</p>
+                        <p>Wind: {day.windSpeed} mph</p>
                     </div>
                 ))}
             </div>

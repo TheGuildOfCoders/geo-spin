@@ -1,0 +1,40 @@
+/* src/pages/WeatherPage.css */
+.weather-page {
+    padding: 16px;
+    background-color: #1e293b;
+    color: #f1f5f9;
+    border-radius: 8px;
+}
+
+.weather-cards {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.weather-card {
+    background-color: #334155;
+    color: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 200px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    flex: 0 0 auto;
+    transition: transform 0.2s;
+}
+
+.weather-card:hover {
+    transform: scale(1.05);
+}
+
+.weather-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+.weather-card p {
+    margin: 4px 0;
+    font-size: 14px;
+}

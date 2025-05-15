@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { WebGLRenderer, Scene, AmbientLight, DirectionalLight, PerspectiveCamera, Mesh, SphereGeometry, MeshPhongMaterial, TextureLoader } from 'three';
 import { TrackballControls } from 'three/examples/jsm/controls/TrackballControls.js';
+import ThreeGlobe from 'three-globe';
 import Globe from 'globe.gl';
 
 const GlobeComponent = () => {
@@ -20,10 +21,10 @@ const GlobeComponent = () => {
         scene.add(new DirectionalLight(0xffffff, 0.6 * Math.PI));
 
         // Add base globe layer
-        const globe = Globe()
-        .globeImageUrl('/eath-day.jpg')
-            .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png');
-        scene.add(globe);
+const globe = new ThreeGlobe()
+    .globeImageUrl('/img/earth-day.jpg')
+    .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png');
+scene.add(globe);
 
         // Add clouds
         const CLOUDS_IMG_URL = './clouds.png';

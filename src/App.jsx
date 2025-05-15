@@ -13,7 +13,6 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Badge from "react-bootstrap/Badge";
 
-
 function App() {
     const [locations, setLocations] = useState([]);
 
@@ -27,6 +26,7 @@ function App() {
     return (
         <Router>
             <div className="app-container">
+                {/* Wrapper for sidebar and main content */}
                 <div className="main-wrapper">
                     <Sidebar />
                     <div className="main-content">
@@ -38,8 +38,10 @@ function App() {
                             <Route path="/attractions" element={<AttractionsPage />} />
                             <Route path="/facts" element={<FactsPage />} />
                         </Routes>
-                    </div>
+                    </div> 
                 </div>
+
+                {/* Footer is outside the main wrapper to avoid layout issues */}
                 <Footer />
             </div>
         </Router>

@@ -1,18 +1,14 @@
-/* Footer Container */
+/* Footer.css */
 /* Footer Container */
 .custom-footer {
     background: #004466; 
     color: lightgrey;
     padding: 20px;
     text-align: center;
-    width: 100%;
+    width: calc(100% - 250px); /* Adjust for sidebar */
     flex-shrink: 0;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
     z-index: 1;
+    margin-left: 250px; /* Align with main content */
 }
 
 /* Social Links */
