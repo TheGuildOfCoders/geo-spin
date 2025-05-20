@@ -3,6 +3,7 @@ import { WebGLRenderer, Scene, AmbientLight, DirectionalLight, PerspectiveCamera
 import { TrackballControls } from 'three/examples/jsm/controls/TrackballControls.js';
 import ThreeGlobe from 'three-globe';
 import Globe from 'globe.gl';
+import './GlobeComponent.css';
 
 const GlobeComponent = () => {
     const globeContainerRef = useRef();
@@ -10,12 +11,13 @@ const GlobeComponent = () => {
     useEffect(() => {
         const globeElement = globeContainerRef.current;
         const renderer = new WebGLRenderer();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+       const { clientWidth, clientHeight } = globeElement;
+        renderer.setSize(clientWidth, clientHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
         globeElement.appendChild(renderer.domElement);
 
         const scene = new Scene();
-        const camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const camera = new PerspectiveCamera(75, clientWidth / clientHeight, 0.1, 1000);
         camera.position.z = 500;
         scene.add(new AmbientLight(0xcccccc, Math.PI));
         scene.add(new DirectionalLight(0xffffff, 0.6 * Math.PI));
@@ -57,10 +59,11 @@ scene.add(globe);
         animate();
 
         const handleResize = () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        };
+    const { clientWidth, clientHeight } = globeElement;
+    camera.aspect = clientWidth / clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(clientWidth, clientHeight);
+};
 
         window.addEventListener('resize', handleResize);
         return () => {
@@ -69,7 +72,56 @@ scene.add(globe);
         };
     }, []);
 
-    return <div ref={globeContainerRef} style={{ width: '100%', height: '100vh', overflow: 'hidden' }} />;
+   return (
+  <div className="globe-wrapper">
+  <div className="link-icon top-left">
+    <a
+      href="https://www.kayak.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i className="fas fa-plane-departure"></i>
+      <span>Kayak</span>
+    </a>
+  </div>
+
+  <div className="link-icon bottom-left">
+    <a
+      href="https://www.booking.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i className="fas fa-hotel"></i>
+      <span>Booking.com</span>
+    </a>
+  </div>
+
+  <div ref={globeContainerRef} className="globe-container" />
+
+  <div className="link-icon top-right">
+    <a
+      href="https://www.lonelyplanet.com/places"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i className="fas fa-map-marked-alt"></i>
+      <span>Lonely Planet</span>
+    </a>
+  </div>
+
+  <div className="link-icon bottom-right">
+    <a
+      href="https://www.expedia.com/Flights"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i className="fas fa-plane"></i>
+      <span>Expedia</span>
+    </a>
+  </div>
+</div>
+
+   )
 };
 
 export default GlobeComponent;
