@@ -13,6 +13,8 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Badge from "react-bootstrap/Badge";
 import SearchResultsPage from './pages/SearchResultsPage';
+import Header from './components/Header';
+
 
 function App() {
     const [locations, setLocations] = useState([]);
@@ -24,30 +26,33 @@ function App() {
             .catch((error) => console.error('Error fetching location data:', error));
     }, []);
 
-    return (
-        <Router>
-            <div className="app-container">
-                {/* Wrapper for sidebar and main content */}
-                <div className="main-wrapper">
-                    <Sidebar />
-                    <div className="main-content">
-                        <Routes>
-                            <Route path="/search/:searchTerm" element={<SearchResultsPage />} />
-                            <Route path="/" element={<HomePage locations={locations} />} />
-                            <Route path="/about" element={<AboutPage />} />
-                            <Route path="/location/:id" element={<LocationDetails locations={locations} />} />
-                            <Route path="/weather" element={<WeatherPage />} />
-                            <Route path="/attractions" element={<AttractionsPage />} />
-                            <Route path="/facts" element={<FactsPage />} />
-                        </Routes>
-                    </div> 
-                </div>
+   return (
+  <Router>
+    <div className="app-container">
+      {/* Header sits at the top across all pages */}
+      <Header />
 
-                {/* Footer is outside the main wrapper to avoid layout issues */}
-                <Footer />
-            </div>
-        </Router>
-    );
+      {/* Wrapper for sidebar and main content */}
+      <div className="main-wrapper">
+        <Sidebar />
+        <div className="main-content">
+          <Routes>
+            <Route path="/search/:searchTerm" element={<SearchResultsPage />} />
+            <Route path="/" element={<HomePage locations={locations} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/location/:id" element={<LocationDetails locations={locations} />} />
+            <Route path="/weather" element={<WeatherPage />} />
+            <Route path="/attractions" element={<AttractionsPage />} />
+            <Route path="/facts" element={<FactsPage />} />
+          </Routes>
+        </div>
+      </div>
+
+      {/* Footer is outside the main wrapper to avoid layout issues */}
+      <Footer />
+    </div>
+  </Router>
+);
 }
 
 export default App;
