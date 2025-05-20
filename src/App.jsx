@@ -14,7 +14,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Badge from "react-bootstrap/Badge";
 import SearchResultsPage from './pages/SearchResultsPage';
 import Header from './components/Header';
-
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 function App() {
     const [locations, setLocations] = useState([]);
