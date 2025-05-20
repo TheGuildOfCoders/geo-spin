@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Badge from "react-bootstrap/Badge";
+import SearchResultsPage from './pages/SearchResultsPage';
 
 function App() {
     const [locations, setLocations] = useState([]);
@@ -31,6 +32,7 @@ function App() {
                     <Sidebar />
                     <div className="main-content">
                         <Routes>
+                            <Route path="/search/:searchTerm" element={<SearchResultsPage />} />
                             <Route path="/" element={<HomePage locations={locations} />} />
                             <Route path="/about" element={<AboutPage />} />
                             <Route path="/location/:id" element={<LocationDetails locations={locations} />} />

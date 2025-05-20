@@ -10,43 +10,42 @@ const Weather = ({ location }) => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (location) fetchWeather(location);
+        if (location && location.trim() !== "") {
+            fetchWeather(location);
+        }
     }, [location]);
 
     const fetchWeather = async (locationName) => {
         setLoading(true);
         setError(null);
+
         try {
-            // Fetch coordinates from Geoapify
             const geoRes = await fetch(
                 `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(locationName)}&apiKey=${import.meta.env.VITE_GEOAPIFY_API_KEY}`
             );
             const geoData = await geoRes.json();
+
+            if (!geoData.features || geoData.features.length === 0) {
+                throw new Error("No location found for the given name.");
+            }
+
             const { lat, lon } = geoData.features[0].properties;
 
-            // Fetch weather from Weatherbit
             const weatherRes = await fetch(
-                `https://api.weatherbit.io/v2.0/forecast/daily?lat=${lat}&lon=${lon}&key=${import.meta.env.VITE_WEATHER_API_KEY}`
+                `${import.meta.env.VITE_BACKEND_URL}/api/weather/current?lat=${lat}&lon=${lon}`
             );
-            if (!weatherRes.ok) throw new Error("Failed to fetch weather data");
 
-            const weatherData = await weatherRes.json();
+            if (!weatherRes.ok) {
+                throw new Error("Failed to fetch weather data");
+            }
 
-            // Parse weather data
-            const parsedWeather = weatherData.data.map(day => ({
-                date: day.datetime,
-                forecast: day.weather.description,
-                temperature: day.temp,
-                minTemp: day.min_temp,
-                maxTemp: day.max_temp,
-                humidity: day.rh,
-                windSpeed: day.wind_spd
-            }));
+            const data = await weatherRes.json();
 
-            setWeatherData(parsedWeather);
+            setWeatherData(data);
             setDisplayedLocation({ name: locationName, lat, lon });
+
         } catch (err) {
-            console.error(err);
+            console.error("Error fetching weather:", err);
             setError(err.message);
             setWeatherData([]);
             setDisplayedLocation({ name: "", lat: "", lon: "" });
@@ -66,9 +65,16 @@ const Weather = ({ location }) => {
                 {weatherData.map((day, index) => (
                     <div key={index} className="weather-card">
                         <h4>{new Date(day.date).toLocaleDateString()}</h4>
+                        {/* Weather icon */}
+                        {day.icon && (
+                            <img
+                                src={`https://www.weatherbit.io/static/img/icons/${day.icon}.png`}
+                                alt={day.forecast}
+                                className="weather-icon"
+                            />
+                        )}
                         <p>{day.forecast}</p>
                         <p>Temp: {day.temperature}°F</p>
-                        <p>Min: {day.minTemp}°F | Max: {day.maxTemp}°F</p>
                         <p>Humidity: {day.humidity}%</p>
                         <p>Wind: {day.windSpeed} mph</p>
                     </div>
