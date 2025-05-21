@@ -1,0 +1,86 @@
+.facts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.fact-card {
+  position: relative; /* for pseudo-element */
+  background: #252540;
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  color: white;
+  z-index: 0;
+  overflow: visible;
+  border: 3px solid transparent; /* thinner border */
+  background-clip: padding-box;
+  margin-bottom: 1rem; /* small gap between cards */
+}
+
+.fact-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 15px; /* card radius + border thickness */
+  padding: 3px; /* border thickness */
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorderMove 8s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.fact-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fact-card img {
+  width: 120px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.fact-content h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.fact-content p {
+  margin: 0.5rem 0;
+}
+
+.fact-content a {
+  color: lightgreen;
+  text-decoration: underline;
+}
+
+.facts-search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+@keyframes gradientBorderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
