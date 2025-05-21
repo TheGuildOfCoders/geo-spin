@@ -40,6 +40,7 @@ const Weather = ({ location }) => {
             }
 
             const data = await weatherRes.json();
+             console.log("Weather data:", data);
 
             setWeatherData(data);
             setDisplayedLocation({ name: locationName, lat, lon });
