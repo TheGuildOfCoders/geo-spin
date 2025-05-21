@@ -1,40 +1,59 @@
-/* src/pages/WeatherPage.css */
+.weather-page-wrapper {
+  border: 6px solid;
+  border-image: linear-gradient(to right, #ff4081, #00e5ff, #ffd740) 1;
+  border-radius: 12px;
+  padding: 16px; /* padding inside border */
+  margin: 16px;  /* margin outside border */
+  background-color: #1e293b; /* keep background consistent */
+}
+
 .weather-page {
-    padding: 16px;
-    background-color: #1e293b;
-    color: #f1f5f9;
-    border-radius: 8px;
+  color: #f1f5f9;
 }
 
 .weather-cards {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 16px;
-    margin-top: 16px;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: visible; /* allow vertical overflow */
+  gap: 16px;
+  padding: 16px 0; /* vertical space inside container */
 }
 
 .weather-card {
-    background-color: #334155;
-    color: #f1f5f9;
-    border-radius: 8px;
-    padding: 12px;
-    min-width: 200px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-    flex: 0 0 auto;
-    transition: transform 0.2s;
+  background-color: #334155;
+  color: #f1f5f9;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 200px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  flex: 0 0 auto;
+  transition: transform 0.2s;
 }
 
 .weather-card:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 .weather-card h4 {
-    margin: 0 0 8px 0;
-    font-size: 18px;
+  margin: 0 0 8px 0;
+  font-size: 18px;
 }
 
 .weather-card p {
-    margin: 4px 0;
-    font-size: 14px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+label input {
+  margin-left: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+label input:focus {
+  box-shadow: 0 0 8px 2px rgba(255,64,129, 0.7);
 }

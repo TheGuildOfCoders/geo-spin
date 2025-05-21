@@ -1,0 +1,93 @@
+.location-details-page {
+  padding: 1rem;
+  margin-left: 230px; /* Adjust this based on actual sidebar width */
+  color: #fff;
+}
+
+.location-search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+  max-width: 600px;
+  align-items: center;
+}
+
+.location-search-form input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: border 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.location-search-form input:focus {
+  border-color: #66afe9;
+  outline: none;
+  box-shadow: 0 0 4px rgba(102, 175, 233, 0.6);
+}
+
+.location-search-form button {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #007bff, #0056b3);
+  color: white;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.4);
+}
+
+.location-search-form button:hover {
+  background: linear-gradient(145deg, #0056b3, #004a99);
+  transform: translateY(-1px);
+}
+
+.location-info {
+  margin-left: 20px;
+  max-width: 800px;
+}
+
+.location-info p {
+  margin: 0.25rem 0;
+}
+
+.location-map {
+  margin: 0 auto; /* Center map */
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  /* Thick animated gradient border */
+  padding: 6px; /* thickness of the border */
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorderMove 8s ease infinite;
+}
+
+/* Inner container to hold the actual map, with border-radius and overflow hidden */
+.location-map > .leaflet-container {
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+}
+
+/* The gradient animation keyframes */
+@keyframes gradientBorderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+

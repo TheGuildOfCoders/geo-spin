@@ -1,0 +1,122 @@
+/* src/pages/AttractionsPage.css */
+
+.attractions-page {
+    padding: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    color: #fff;
+}
+
+.location-search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 0px; /* space from sidebar */
+  margin-bottom: 1rem;
+  max-width: calc(100% - 250px); /* 250px sidebar + 20px gap */
+}
+
+
+.location-search-form input[type="text"] {
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: #fff;
+    flex: 1;
+}
+
+.location-search-form input[type="text"]::placeholder {
+    color: #aaa;
+}
+
+.location-search-form button {
+    background-color: #ff4081;
+    border: none;
+    color: white;
+    padding: 0 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.location-search-form button:hover {
+    background-color: #e0407b;
+}
+
+.attractions-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.attraction-card {
+    position: relative;
+    background: #252540;
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 0;
+    overflow: visible;
+}
+
+/* Animated gradient border using ::before */
+.attraction-card::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 16px; /* card radius + border thickness */
+    background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+    background-size: 600% 600%;
+    animation: gradientBorderMove 8s ease infinite;
+    z-index: -1;
+
+    /* Mask inside so only border is visible */
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+
+    padding: 4px; /* border thickness */
+}
+
+@keyframes gradientBorderMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.attraction-card img {
+    width: 120px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.attraction-content h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.attraction-content p {
+    margin: 0.5rem 0;
+}
+
+.attraction-content a {
+    color: lightgreen;
+    text-decoration: underline;
+}

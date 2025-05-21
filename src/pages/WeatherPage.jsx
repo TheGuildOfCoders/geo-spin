@@ -1,32 +1,43 @@
 // src/pages/WeatherPage.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Weather from '../components/Weather';
 import './WeatherPage.css';
 
-const WeatherPage = () => {
-    const [location, setLocation] = useState(''); // Default location
+const WeatherPage = ({ searchTerm }) => {
+    const [location, setLocation] = useState('');
+
+    // If searchTerm is passed in (from sidebar search), use it as the initial location
+    useEffect(() => {
+        if (searchTerm) {
+            setLocation(searchTerm);
+        }
+    }, [searchTerm]);
 
     const handleLocationChange = (e) => {
         setLocation(e.target.value);
     };
 
     return (
-        <div className="weather-page">
-            <h2>Weather Forecast</h2>
-            <label>
-                Enter location:
-                <input
-                    type="text"
-                    value={location}
-                    onChange={handleLocationChange}
-                    placeholder="City, address, etc."
-                    style={{ marginLeft: '8px', padding: '4px' }}
-                />
-            </label>
+  <div className="weather-page-wrapper">
+    <div className="weather-page">
+      <h2>Weather Forecast</h2>
 
-            <Weather location={location} />
-        </div>
-    );
-};
+      <label>
+        Enter location:
+        <input
+          type="text"
+          value={location}
+          onChange={handleLocationChange}
+          placeholder="City, address, etc."
+        />
+      </label>
+
+      <div className="weather-cards">
+        <Weather location={location} />
+      </div>
+    </div>
+  </div>
+);
+}
 
 export default WeatherPage;
