@@ -32,7 +32,7 @@
   align-items: center;
   color: #00d4ff;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 30px;
   font-family: sans-serif;
   font-weight: 500;
   transition: transform 0.2s ease;
@@ -46,7 +46,7 @@
 
 /* Enlarge the icons */
 .link-icon i {
-  font-size: 48px;
+  font-size: 72px;
   margin-bottom: 6px;
   transition: transform 0.2s ease, filter 0.2s ease;
   filter: drop-shadow(0 0 8px #00d4ff);
@@ -61,20 +61,20 @@
 /* Positioning with spacing from the globe */
 .top-left {
   top: 10%;
-  left: -90px;
+  left: -220px;
 }
 
 .bottom-left {
   bottom: 10%;
-  left: -90px;
+  left: -250px;
 }
 
 .top-right {
   top: 10%;
-  right: -90px;
+  right: -250px;
 }
 
 .bottom-right {
   bottom: 10%;
-  right: -90px;
+  right: -220px;
 }
