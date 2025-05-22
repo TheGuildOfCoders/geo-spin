@@ -13,7 +13,7 @@ export const Footer = () => {
                 <Row>
                     <Col md={6} className="footer-social-links">
                         <div className="social-links" >
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" alt="GitHub Link">
+                            <a href="https://github.com/jtimm-gicw" target="_blank" rel="noopener noreferrer" alt="GitHub Link">
                                 <Icon icon={githubIcon} />
                             </a>
                             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" alt="LinkedIn Link">

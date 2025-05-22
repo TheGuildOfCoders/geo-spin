@@ -24,7 +24,7 @@ const GlobeComponent = () => {
 
     const globe = new ThreeGlobe()
       .globeImageUrl('/img/earth-day.jpg')
-      .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png');
+      // .bumpImageUrl('//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png');
     scene.add(globe);
 
     const CLOUDS_IMG_URL = './clouds.png';
