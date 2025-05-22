@@ -1,38 +1,55 @@
-/* Footer.css */
 /* Footer Container */
 .custom-footer {
-    background: #004466; 
+    background: #004466;
     color: lightgrey;
     padding: 20px;
-    text-align: center;
     width: calc(100% - 250px); /* Adjust for sidebar */
+    margin-left: 250px;         /* Align with main content */
     flex-shrink: 0;
     z-index: 1;
-    margin-left: 250px; /* Align with main content */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Social and Badge Columns */
+.footer-social-links,
+.footer-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
 }
 
 /* Social Links */
-.footer-social-links {
-    display: flex;
-    gap: 50px;
-    flex-grow: 1;
-    justify-content: flex-start;
-}
-
 .footer-social-links .social-links a {
     font-size: 2em;
-    margin-right: 30px;  /* Increased gap */
     transition: color 0.3s, text-shadow 0.3s, transform 0.3s;
 }
 
-.footer-social-links .social-links a:hover {
-    color: #00bfff; /* Light blue glow */
-    text-shadow: 0 0 8px #00bfff, 0 0 16px #00bfff;
+/* Add spacing except for the last icon */
+.footer-social-links .social-links a:not(:last-child) {
+    margin-right: 60px;
+}
+
+.footer-social-links .social-links a:hover svg {
+    fill: #00bfff;
+    filter: drop-shadow(0 0 5px #00bfff) drop-shadow(0 0 10px #00bfff);
     transform: scale(1.2);
 }
 
-/* Tech Badges */
+/* Inner Containers */
+.social-links,
+.tech-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Responsive layout */
+}
 
+/* Tech Badges */
 .tech-badge {
     font-size: 0.9em;
     margin: 5px;
@@ -48,7 +65,17 @@
 .footer-text {
     text-align: center;
     margin-top: 20px;
-    
     color: lightgrey;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+/* Responsive Adjustment for Small Screens */
+@media (max-width: 768px) {
+    .custom-footer {
+        width: 100%;
+        margin-left: 0;
+    }
+}

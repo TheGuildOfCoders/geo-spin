@@ -1,0 +1,40 @@
+/* HomePage.css */
+
+.home-container {
+    text-align: center;
+    padding-top: 50px;
+}
+
+/* Fun, colorful animated heading */
+.animated-heading {
+    font-size: 3.5rem;
+    font-weight: 800;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #00d4ff, #00ff94, #ffcf00);
+    background-size: 1000% 1000%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 8s ease infinite, popIn 1s ease forwards;
+    opacity: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    padding-bottom: 30px; /* ⬅️ Added this line for spacing below */
+}
+
+/* Gradient color animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Entrance pop animation */
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

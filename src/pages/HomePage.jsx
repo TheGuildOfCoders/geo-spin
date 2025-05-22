@@ -1,10 +1,11 @@
-import React from 'react';
+import React from 'react'; 
 import GlobeComponent from '../components/Globe';
+import './HomePage.css'; // Import the new CSS
 
 function HomePage() {
     return (
-        <div>
-            <h1>Welcome to GeoSpin</h1>
+        <div className="home-container">
+            <h1 className="animated-heading">Welcome to GeoSpin</h1>
             <GlobeComponent />
         </div>
     );

@@ -71,3 +71,37 @@
 .sidebar-search-form button:hover {
     background-color: #00a6a6;
 }
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #f4f1de;
+    opacity: 0.85;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-quote {
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.sidebar-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.1rem;
+}
+
+.sidebar-icons a {
+    color: #f4f1de;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-icons a:hover {
+    transform: scale(1.2);
+}
+
