@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './FactsPage.css';
 
+// 🗂 Fallback data shown before any search is performed or if API call fails
 const placeholderFacts = [
   {
     title: "Mount Everest",
@@ -35,14 +36,22 @@ const placeholderFacts = [
 ];
 
 const FactsPage = () => {
+  // 🎯 Controlled input for search field
   const [searchInput, setSearchInput] = useState('');
+
+  // 🧠 Term to trigger the Wikipedia API call
   const [searchTerm, setSearchTerm] = useState('');
+
+  // 📄 Fetched facts to display (starts with placeholder data)
   const [facts, setFacts] = useState(placeholderFacts);
+
+  // 🔁 State for loading and error UI feedback
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchFacts = async () => {
+      // ⏳ Reset to default if search is empty
       if (!searchTerm) {
         setFacts(placeholderFacts);
         return;
@@ -52,14 +61,16 @@ const FactsPage = () => {
       setError(null);
 
       try {
+        // 1️⃣ Search for relevant Wikipedia articles
         const searchRes = await fetch(
           `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
             searchTerm
           )}&format=json&origin=*`
         );
         const searchData = await searchRes.json();
-        const topResults = searchData.query.search.slice(0, 5);
+        const topResults = searchData.query.search.slice(0, 5); // Grab top 5 articles
 
+        // 2️⃣ Fetch summaries and details for each article
         const details = await Promise.all(
           topResults.map(async (result) => {
             const title = result.title;
@@ -80,8 +91,9 @@ const FactsPage = () => {
     };
 
     fetchFacts();
-  }, [searchTerm]);
+  }, [searchTerm]); // 🔁 Re-run when searchTerm changes
 
+  // 🔍 Submit handler to trigger new search
   const handleSearch = (e) => {
     e.preventDefault();
     setSearchTerm(searchInput.trim());
@@ -91,28 +103,33 @@ const FactsPage = () => {
     <div className="facts-page">
       <h2>Interesting Facts</h2>
 
+      {/* 🧭 Search bar UI */}
       <form onSubmit={handleSearch} className="location-search-form">
-  <input
-    type="text"
-    placeholder="Enter a place..."
-    value={searchInput}
-    onChange={(e) => setSearchInput(e.target.value)}
-  />
-  <button type="submit">🔍</button>
-</form>
+        <input
+          type="text"
+          placeholder="Enter a place..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+        />
+        <button type="submit">🔍</button>
+      </form>
 
+      {/* ⏳/⚠️ Loading and error messages */}
       {loading && <p>Loading facts...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
+      {/* 📋 List of fact cards */}
       <div className="facts-list">
         {facts.map((item, i) => (
           <div key={i} className="fact-card">
+            {/* 🖼 Optional image */}
             {item.thumbnail?.source && (
               <img src={item.thumbnail.source} alt={item.title} />
             )}
             <div className="fact-content">
               <h3>{item.title}</h3>
               <p>{item.extract}</p>
+              {/* 🌐 External link to full article */}
               {item.content_urls?.desktop?.page && (
                 <a
                   href={item.content_urls.desktop.page}

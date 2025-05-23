@@ -1,85 +1,93 @@
-/* Sidebar */
+/* ===============================
+   Sidebar Layout and Container
+   =============================== */
 .sidebar {
-    position: fixed;
+    position: fixed; /* 📌 Keeps the sidebar in place while scrolling */
     top: 0;
     left: 0;
-    width: 250px;
-    height: 100vh; /* Full height */
-    background-color: #004466; /* Deep Ocean Blue */
-    color: white;
+    width: 250px; /* 🔲 Defines sidebar width */
+    height: 100vh; /* 🔝 Full viewport height */
+    background-color: #004466; /* 🎨 Deep Ocean Blue theme */
+    color: white; /* 📝 Default text color */
     padding-top: 20px;
-    z-index: 1;
-    overflow-y: auto;
+    z-index: 1; /* 🧱 Ensures sidebar layers above other content */
+    overflow-y: auto; /* ↕ Scroll if content overflows */
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* ⬇ Stack children vertically */
     justify-content: flex-start;
-    gap: 12px; /* 🆕 Adds space between all child elements (including links) */
+    gap: 12px; /* 🆕 Adds spacing between all child elements */
 }
 
-/* Sidebar Links */
+/* ===============================
+   Link Styles (Navigation)
+   =============================== */
 .sidebar a {
-    color: #f4f1de; /* Earthy Beige */
-    text-decoration: none;
-    padding: 15px 20px;
-    display: block;
-    transition: background-color 0.3s, box-shadow 0.3s;
+    color: #f4f1de; /* 🎨 Earthy Beige */
+    text-decoration: none; /* 🚫 No underline */
+    padding: 15px 20px; /* 🧱 Touch-friendly spacing */
+    display: block; /* 📏 Full-width clickable area */
+    transition: background-color 0.3s, box-shadow 0.3s; /* 🎬 Smooth hover effects */
 }
 
-/* Hover Effect */
+/* ===============================
+   Hover and Active Effects
+   =============================== */
 .sidebar a:hover {
-    background-color: #008080; /* Tropical Teal */
-    box-shadow: 0 0 10px #008080, 0 0 20px #008080; /* Light glow */
+    background-color: #008080; /* 🟩 Tropical Teal hover */
+    box-shadow: 0 0 10px #008080, 0 0 20px #008080; /* 💡 Glowing hover */
 }
 
-/* Active Link (Optional) */
 .sidebar a.active {
-    background-color: #f5a623; /* Warm Sand */
+    background-color: #f5a623; /* ⭐ Highlight for active route (optional) */
 }
 
-/* Space at the bottom */
+/* Add space below the last link */
 .sidebar a:last-child {
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* ⬇ Creates padding at the bottom */
 }
 
-/* Search form inside the sidebar */
+/* ===============================
+   Search Bar
+   =============================== */
 .sidebar-search-form {
     display: flex;
     padding: 10px 20px;
-    gap: 5px;
-    background-color: #00334d; /* Slightly darker blue */
+    gap: 5px; /* 🌌 Space between input and button */
+    background-color: #00334d; /* 🎨 Slightly darker than sidebar */
 }
 
-/* Style the input */
 .sidebar-search-form input {
-    flex: 1;
+    flex: 1; /* 🔁 Input takes up remaining space */
     padding: 8px;
     font-size: 14px;
     border: none;
-    border-radius: 4px;
+    border-radius: 4px; /* ⭕ Slight rounding for input */
 }
 
-/* Style the button */
 .sidebar-search-form button {
     padding: 8px 12px;
     background-color: #008080;
     color: white;
     border: none;
     border-radius: 4px;
-    cursor: pointer;
+    cursor: pointer; /* 🖱 Pointer on hover */
 }
 
 .sidebar-search-form button:hover {
-    background-color: #00a6a6;
+    background-color: #00a6a6; /* 💡 Lighter teal on hover */
 }
 
+/* ===============================
+   Footer: Quote + External Links
+   =============================== */
 .sidebar-footer {
-    margin-top: auto;
+    margin-top: auto; /* 📥 Pushes footer to bottom */
     padding: 20px;
     text-align: center;
     font-size: 0.85rem;
     color: #f4f1de;
     opacity: 0.85;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* 🧱 Subtle divider line */
 }
 
 .sidebar-quote {
@@ -91,17 +99,19 @@
 .sidebar-icons {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 12px; /* 🟦 Spacing between icons */
     font-size: 1.1rem;
 }
 
+/* ===============================
+   Icon Links in Footer
+   =============================== */
 .sidebar-icons a {
     color: #f4f1de;
     text-decoration: none;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease; /* 🎞 Smooth scaling effect */
 }
 
 .sidebar-icons a:hover {
-    transform: scale(1.2);
+    transform: scale(1.2); /* 🔍 Slight zoom on hover */
 }
-
