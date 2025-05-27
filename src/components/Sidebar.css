@@ -22,11 +22,12 @@
    Link Styles (Navigation)
    =============================== */
 .sidebar a {
-    color: #f4f1de; /* 🎨 Earthy Beige */
+    color: whitesmoke; /* 🎨 Earthy Beige */
     text-decoration: none; /* 🚫 No underline */
     padding: 15px 20px; /* 🧱 Touch-friendly spacing */
     display: block; /* 📏 Full-width clickable area */
     transition: background-color 0.3s, box-shadow 0.3s; /* 🎬 Smooth hover effects */
+    font-size: 1.5em; /* 🔠 Enlarges only sidebar link text by 1.5× */
 }
 
 /* ===============================
@@ -51,9 +52,9 @@
    =============================== */
 .sidebar-search-form {
     display: flex;
-    padding: 10px 20px;
-    gap: 10px; /* 🌌 Space between input and button */
-    background-color: #00334d; /* 🎨 Slightly darker than sidebar */
+    padding: 10px 16px; /* ⬅ Less horizontal padding */
+    gap: 10px;
+    background-color: #00334d;
 }
 
 .sidebar-search-form input {
@@ -65,13 +66,16 @@
 }
 
 .sidebar-search-form button {
-    padding: 8px 12px;
+    padding: 8px 10px; /* ⬅ Slightly narrower button */
     background-color: #008080;
     color: white;
     border: none;
     border-radius: 4px;
-    cursor: pointer; /* 🖱 Pointer on hover */
+    cursor: pointer;
+    white-space: nowrap; /* 🔒 Prevent text wrap */
+    flex-shrink: 0;       /* 🔒 Prevent button from shrinking too small */
 }
+
 
 .sidebar-search-form button:hover {
     background-color: #00a6a6; /* 💡 Lighter teal on hover */
