@@ -1,18 +1,20 @@
 .location-details-page {
   padding: 1rem;
-  margin-left: 230px; /* Adjust this based on actual sidebar width */
+  margin-left: 20px; /* 250px sidebar + 10px spacing */
   color: #fff;
 }
 
+/* SEARCH FORM */
 .location-search-form {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  margin-left: 20px;
+  margin-left: 0; /* Removed left margin */
   max-width: 600px;
   align-items: center;
 }
 
+/* INPUT */
 .location-search-form input {
   flex: 1;
   padding: 0.6rem 0.75rem;
@@ -29,6 +31,7 @@
   box-shadow: 0 0 4px rgba(102, 175, 233, 0.6);
 }
 
+/* BUTTON */
 .location-search-form button {
   padding: 0.6rem 1rem;
   border-radius: 8px;
@@ -47,38 +50,80 @@
   transform: translateY(-1px);
 }
 
-.location-info {
-  margin-left: 20px;
+/* LAYOUT CONTAINER */
+.location-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* LEFT PANEL (IMAGES) */
+.location-visuals {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.location-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.country-flag {
+  width: 120px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  margin-top: 10px;
+}
+
+/* RIGHT PANEL */
+.location-map-container {
+  flex: 2;
+  min-width: 400px;
   max-width: 800px;
+}
+
+.location-info {
+  margin: 0 0 1rem 0; /* Remove left margin */
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
 }
 
 .location-info p {
   margin: 0.25rem 0;
 }
 
+/* MAP */
 .location-map {
-  margin: 0 auto; /* Center map */
-  margin-top: 1rem;
   width: 100%;
-  max-width: 800px;
+  height: 500px;
   border-radius: 12px;
   overflow: hidden;
-
-  /* Thick animated gradient border */
-  padding: 6px; /* thickness of the border */
+  padding: 6px;
   background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
   background-size: 600% 600%;
   animation: gradientBorderMove 8s ease infinite;
 }
 
-/* Inner container to hold the actual map, with border-radius and overflow hidden */
 .location-map > .leaflet-container {
   border-radius: 6px;
   width: 100%;
   height: 100%;
 }
 
-/* The gradient animation keyframes */
 @keyframes gradientBorderMove {
   0% {
     background-position: 0% 50%;
@@ -90,4 +135,3 @@
     background-position: 0% 50%;
   }
 }
-

@@ -52,7 +52,7 @@
 .sidebar-search-form {
     display: flex;
     padding: 10px 20px;
-    gap: 5px; /* 🌌 Space between input and button */
+    gap: 10px; /* 🌌 Space between input and button */
     background-color: #00334d; /* 🎨 Slightly darker than sidebar */
 }
 

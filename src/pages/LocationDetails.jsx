@@ -2,29 +2,43 @@ import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import './LocationDetails.css';
 
-// Geoapify API key for geocoding service — replace with your own if needed
-const GEOAPIFY_API_KEY = '2559c6f9447542b58b3023489b3e1f9f';
+const GEOAPIFY_API_KEY = import.meta.env.VITE_GEOAPIFY_API_KEY;
+const PEXELS_API_KEY = import.meta.env.VITE_PEXELS_API_KEY;
 
 function LocationDetails() {
-  // State for search input text box
   const [searchInput, setSearchInput] = useState('');
-  // Location object to hold fetched location info (name, country, lat, lon)
   const [location, setLocation] = useState(null);
-  // Error message state to display errors to user
   const [error, setError] = useState(null);
-  // Loading state while fetching location data
   const [loading, setLoading] = useState(false);
 
-  // Handler function for form submit — fetches location data from Geoapify
+ const fetchLocationImage = async (city, country) => {
+  const query = `${city} ${country} skyline`; // you can also try "landmark", "landscape", "travel", etc.
+  try {
+    const res = await fetch(
+      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=1`,
+      {
+        headers: {
+          Authorization: PEXELS_API_KEY,
+        },
+      }
+    );
+    const data = await res.json();
+    return data.photos[0]?.src?.medium || null;
+  } catch (err) {
+    console.error('Error fetching image:', err);
+    return null;
+  }
+};
+
+
   const handleSearch = async (e) => {
     e.preventDefault();
-    if (!searchInput.trim()) return;  // Ignore empty input
+    if (!searchInput.trim()) return;
 
-    setError(null);   // Clear previous errors
-    setLoading(true); // Show loading indicator
+    setError(null);
+    setLoading(true);
 
     try {
-      // Fetch geocoding results from Geoapify API
       const res = await fetch(
         `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(
           searchInput
@@ -32,20 +46,24 @@ function LocationDetails() {
       );
       const data = await res.json();
 
-      // If no results, set error and return
       if (!data.features.length) {
         setError('No location found.');
         return;
       }
 
-      // Extract location info from first result
       const info = data.features[0];
       const { lat, lon } = info.properties;
+
+      const imageUrl = await fetchLocationImage(info.properties.city || info.properties.name, info.properties.country);
+
+
       setLocation({
         name: info.properties.formatted,
         country: info.properties.country,
+        country_code: info.properties.country_code,
         lat,
         lon,
+        imageUrl,
       });
     } catch (err) {
       console.error(err);
@@ -55,11 +73,20 @@ function LocationDetails() {
     }
   };
 
+  const defaultLocation = {
+    name: 'Portland, Oregon',
+    country: 'United States',
+    country_code: 'us',
+    lat: 45.5152,
+    lon: -122.6784,
+    imageUrl: 'https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?auto=compress&cs=tinysrgb&h=400', // fallback image
+  };
+
+  const displayLocation = location || defaultLocation;
+
   return (
     <div className="location-details-page">
       <h2>Search for a Location</h2>
-
-      {/* Search form for entering a location name */}
       <form onSubmit={handleSearch} className="location-search-form">
         <input
           type="text"
@@ -70,23 +97,36 @@ function LocationDetails() {
         <button type="submit">🔍</button>
       </form>
 
-      {/* Display loading text while fetching */}
       {loading && <p>Loading location data...</p>}
-      {/* Show error message if fetch fails */}
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
-      {/* Display location info and map if location is set */}
-      {location && (
-        <div className="location-info">
-          <h3>{location.name}</h3>
-          <p><strong>Country:</strong> {location.country}</p>
-          <p><strong>Latitude:</strong> {location.lat}</p>
-          <p><strong>Longitude:</strong> {location.lon}</p>
+      <div className="location-content">
+        <div className="location-visuals">
+          {displayLocation.imageUrl && (
+            <img
+              className="location-photo"
+              src={displayLocation.imageUrl}
+              alt={`Scenery of ${displayLocation.name}`}
+            />
+          )}
+          <img
+            src={`https://flagcdn.com/w320/${displayLocation.country_code}.png`}
+            alt={`${displayLocation.country} flag`}
+            className="country-flag"
+          />
+        </div>
 
-          {/* Leaflet map centered on searched location */}
+        <div className="location-map-container">
+          <div className="location-info">
+            <h3>{displayLocation.name}</h3>
+            <p><strong>Country:</strong> {displayLocation.country}</p>
+            <p><strong>Latitude:</strong> {displayLocation.lat}</p>
+            <p><strong>Longitude:</strong> {displayLocation.lon}</p>
+          </div>
+
           <div className="location-map">
             <MapContainer
-              center={[location.lat, location.lon]}
+              center={[displayLocation.lat, displayLocation.lon]}
               zoom={11}
               style={{ height: '500px', width: '100%' }}
             >
@@ -94,32 +134,13 @@ function LocationDetails() {
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
               />
-              <Marker position={[location.lat, location.lon]}>
-                <Popup>{location.name}</Popup>
+              <Marker position={[displayLocation.lat, displayLocation.lon]}>
+                <Popup>{displayLocation.name}</Popup>
               </Marker>
             </MapContainer>
           </div>
         </div>
-      )}
-
-      {/* Default map shown when no location has been searched yet */}
-      {!location && (
-        <div className="location-map">
-          <MapContainer
-            center={[45.5152, -122.6784]} // Default to Portland, OR
-            zoom={11}
-            style={{ height: '500px', width: '100%' }}
-          >
-            <TileLayer
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-            />
-            <Marker position={[45.5152, -122.6784]}>
-              <Popup>Portland, Oregon</Popup>
-            </Marker>
-          </MapContainer>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
