@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import './LocationDetails.css';
 
 const GEOAPIFY_API_KEY = import.meta.env.VITE_GEOAPIFY_API_KEY;
@@ -11,26 +11,27 @@ function LocationDetails() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
- const fetchLocationImage = async (city, country) => {
-  const query = `${city} ${country} skyline`; // you can also try "landmark", "landscape", "travel", etc.
-  try {
-    const res = await fetch(
-      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=1`,
-      {
-        headers: {
-          Authorization: PEXELS_API_KEY,
-        },
-      }
-    );
-    const data = await res.json();
-    return data.photos[0]?.src?.medium || null;
-  } catch (err) {
-    console.error('Error fetching image:', err);
-    return null;
-  }
-};
+  // 🔍 Fetch a location-relevant image from Pexels
+  const fetchLocationImage = async (city, country) => {
+    const query = `${city} ${country} skyline`;
+    try {
+      const res = await fetch(
+        `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=1`,
+        {
+          headers: {
+            Authorization: PEXELS_API_KEY,
+          },
+        }
+      );
+      const data = await res.json();
+      return data.photos[0]?.src?.medium || null;
+    } catch (err) {
+      console.error('Error fetching image:', err);
+      return null;
+    }
+  };
 
-
+  // 🔍 Handle location search
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!searchInput.trim()) return;
@@ -56,7 +57,6 @@ function LocationDetails() {
 
       const imageUrl = await fetchLocationImage(info.properties.city || info.properties.name, info.properties.country);
 
-
       setLocation({
         name: info.properties.formatted,
         country: info.properties.country,
@@ -73,13 +73,14 @@ function LocationDetails() {
     }
   };
 
+  // 🗺️ Default fallback if no location is searched yet
   const defaultLocation = {
     name: 'Portland, Oregon',
     country: 'United States',
     country_code: 'us',
     lat: 45.5152,
     lon: -122.6784,
-    imageUrl: 'https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?auto=compress&cs=tinysrgb&h=400', // fallback image
+    imageUrl: 'https://images.pexels.com/photos/213399/pexels-photo-213399.jpeg?auto=compress&cs=tinysrgb&h=400',
   };
 
   const displayLocation = location || defaultLocation;
@@ -137,6 +138,9 @@ function LocationDetails() {
               <Marker position={[displayLocation.lat, displayLocation.lon]}>
                 <Popup>{displayLocation.name}</Popup>
               </Marker>
+
+              {/* 📍 Update the map view dynamically when location changes */}
+              <MapUpdater lat={displayLocation.lat} lon={displayLocation.lon} />
             </MapContainer>
           </div>
         </div>
@@ -146,3 +150,14 @@ function LocationDetails() {
 }
 
 export default LocationDetails;
+
+// 📍 Child component that updates the map center when props change
+function MapUpdater({ lat, lon }) {
+  const map = useMap();
+
+  React.useEffect(() => {
+    map.setView([lat, lon], 11); // update center and zoom
+  }, [lat, lon, map]);
+
+  return null;
+}
