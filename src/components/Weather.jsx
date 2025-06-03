@@ -1,104 +1,98 @@
 // src/components/Weather.jsx
+import { useState, useEffect } from 'react';
+import { fetchWeather } from '../api/weather'; // Import the shared fetcher
 
-import React, { useEffect, useState } from 'react';
-import './Weather.css'; // 🎨 Styles specific to the weather component
+function Weather({ location = "New York", showForecastOnly = false }) {
+  const [currentWeather, setCurrentWeather] = useState(null);
+  const [forecast, setForecast] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-const Weather = ({ location }) => {
-    // 🌤 State for the forecast data array
-    const [weatherData, setWeatherData] = useState([]);
-    // 📍 Displayed location info (used for the heading and map, if needed)
-    const [displayedLocation, setDisplayedLocation] = useState({ name: "", lat: "", lon: "" });
-    // ⏳ Tracks whether data is currently being loaded
-    const [loading, setLoading] = useState(false);
-    // ⚠️ Captures any errors during the fetch process
-    const [error, setError] = useState(null);
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!location) { // Prevent fetching if location is empty
+        setIsLoading(false);
+        return;
+      }
+      try {
+        setIsLoading(true);
+        setError(null); // Clear previous errors
+        console.log(`[Weather.jsx] Fetching weather for: ${location}`);
+        const data = await fetchWeather(location); // Use the imported fetchWeather
+        console.log(`[Weather.jsx] Received weather data:`, data);
 
-    // 📦 Fetch weather data whenever the `location` prop changes
-    useEffect(() => {
-        if (location && location.trim() !== "") {
-            fetchWeather(location);
-        }
-    }, [location]);
+        setCurrentWeather(data.current);
+        setForecast(data.forecast?.slice(0, 5) || []);
 
-    // 🌐 Fetches weather data based on a location name
-    const fetchWeather = async (locationName) => {
-        setLoading(true); // 🔄 Begin loading
-        setError(null);   // ❌ Clear previous errors
-
-        try {
-            // 📍 Step 1: Get coordinates for the location from Geoapify
-            const geoRes = await fetch(
-                `https://api.geoapify.com/v1/geocode/search?text=${encodeURIComponent(locationName)}&apiKey=${import.meta.env.VITE_GEOAPIFY_API_KEY}`
-            );
-            const geoData = await geoRes.json();
-
-            if (!geoData.features || geoData.features.length === 0) {
-                throw new Error("No location found for the given name.");
-            }
-
-            // 🧭 Extract latitude and longitude
-            const { lat, lon } = geoData.features[0].properties;
-
-            // 🌦 Step 2: Use coordinates to fetch weather data from the backend
-            const weatherRes = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL}/api/weather/current?lat=${lat}&lon=${lon}`
-            );
-
-            if (!weatherRes.ok) {
-                throw new Error("Failed to fetch weather data");
-            }
-
-            const data = await weatherRes.json();
-            console.log("Weather data:", data); // 🛠 Debug output
-
-            // ✅ Update component state with fetched data
-            setWeatherData(data);
-            setDisplayedLocation({ name: locationName, lat, lon });
-
-        } catch (err) {
-            // ⚠️ Handle and log any errors during fetch
-            console.error("Error fetching weather:", err);
-            setError(err.message);
-            setWeatherData([]);
-            setDisplayedLocation({ name: "", lat: "", lon: "" });
-        } finally {
-            setLoading(false); // ✅ Done loading
-        }
+      } catch (err) {
+        console.error("[Weather.jsx] Error fetching weather:", err);
+        setError(err.message || 'Failed to load weather data.');
+        setCurrentWeather(null); // Clear data on error
+        setForecast([]);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
+    fetchData();
+  }, [location]); // Re-fetch when location prop changes
+
+  if (isLoading) {
+    return <p>Loading weather data...</p>;
+  }
+
+  if (error) {
+    return <p className="error">Error: {error}</p>;
+  }
+
+  // Handle cases where no data is returned (e.g., location not found)
+  if (!currentWeather && !forecast.length) {
+      return <p>No weather data available for "{location}".</p>;
+  }
+
+  // ✅ Show forecast only (with real Weatherbit icons)
+  if (showForecastOnly) {
     return (
-        <div className="weather-container">
-            <h3>Weather for {displayedLocation.name}</h3>
-
-            {/* 🌀 Loading or error messages */}
-            {loading && <p>Loading weather data...</p>}
-            {error && <p style={{ color: 'red' }}>Error: {error}</p>}
-
-            {/* ☀️ Forecast cards */}
-            <div className="weather-cards">
-                {weatherData.map((day, index) => (
-                    <div key={index} className="weather-card">
-                        <h4>{new Date(day.date).toLocaleDateString()}</h4>
-                        
-                        {/* 🖼 Icon for weather condition */}
-                        {day.icon && (
-                            <img
-                                src={`https://www.weatherbit.io/static/img/icons/${day.icon}.png`}
-                                alt={day.forecast}
-                                className="weather-icon"
-                            />
-                        )}
-
-                        {/* 🌡 Forecast info */}
-                        <p>{day.forecast}</p>
-                        <p>Temp: {day.temperature}°F</p>
-                        <p>Humidity: {day.humidity}%</p>
-                        <p>Wind: {day.windSpeed} mph</p>
-                    </div>
-                ))}
+      <>
+        {forecast.length > 0 ? ( // Only map if forecast exists
+          forecast.map((day) => (
+            <div key={day.date} className="weather-card">
+              <h4>{new Date(day.date).toLocaleDateString('en', { weekday: 'short' })}</h4>
+              <img
+                src={`https://www.weatherbit.io/static/img/icons/${day.icon}.png`}
+                alt={day.condition}
+                className="weather-icon"
+              />
+              <p>High: {day.maxTemp}°C</p>
+              <p>Low: {day.minTemp}°C</p>
             </div>
-        </div>
+          ))
+        ) : (
+          <p>No forecast available.</p>
+        )}
+      </>
     );
-};
+  }
 
-export default Weather; // 🚀 Makes the component available for import
+  // 🔸 Default: show current weather
+  return (
+    <div className="current-weather">
+      {currentWeather && ( // Only render if currentWeather exists
+        <>
+          <h2>Current Weather in {location}</h2> {/* Add location to current weather display */}
+          <div className="weather-details">
+            <p>Temperature: {currentWeather.temp}°C</p>
+            <p>Conditions: {currentWeather.condition}</p>
+            <img
+              src={`https://www.weatherbit.io/static/img/icons/${currentWeather.icon}.png`}
+              alt={currentWeather.condition}
+              className="weather-icon"
+            />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default Weather;

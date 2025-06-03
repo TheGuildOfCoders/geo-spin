@@ -1,25 +1,66 @@
+/* Main Container (unchanged) */
 .weather-page-wrapper {
   border: 6px solid;
   border-image: linear-gradient(to right, #ff4081, #00e5ff, #ffd740) 1;
   border-radius: 12px;
-  padding: 16px; /* padding inside border */
-  margin: 16px;  /* margin outside border */
-  background-color: #1e293b; /* keep background consistent */
+  padding: 16px;
+  margin: 16px;
+  background-color: #1e293b;
 }
 
 .weather-page {
   color: #f1f5f9;
 }
 
+/* Current Weather Section - New */
+.current-weather {
+  background-color: #334155;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.current-weather-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.current-temp {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.weather-icon-lg {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.weather-details {
+  border-top: 1px solid #475569;
+  padding-top: 12px;
+}
+
+/* Forecast Section - Enhanced */
+.forecast-header {
+  margin: 24px 0 12px 0;
+  font-size: 1.25rem;
+}
+
+/* Existing .weather-cards kept identical */
 .weather-cards {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  overflow-y: visible; /* allow vertical overflow */
+  overflow-y: visible;
   gap: 16px;
-  padding: 16px 0; /* vertical space inside container */
+  padding: 16px 0;
 }
 
+/* Existing .weather-card styles preserved */
 .weather-card {
   background-color: #334155;
   color: #f1f5f9;
@@ -38,13 +79,33 @@
 .weather-card h4 {
   margin: 0 0 8px 0;
   font-size: 18px;
+  text-align: center;
 }
 
 .weather-card p {
   margin: 4px 0;
   font-size: 14px;
+  text-align: center;
 }
 
+.weather-icon {
+  width: 48px;
+  height: 48px;
+  margin: 8px auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Temperature highlights in cards */
+.temp-high {
+  color: #ffd740;
+}
+
+.temp-low {
+  color: #00e5ff;
+}
+
+/* Input styles (unchanged) */
 label input {
   margin-left: 8px;
   padding: 8px 12px;
@@ -56,4 +117,30 @@ label input {
 
 label input:focus {
   box-shadow: 0 0 8px 2px rgba(255,64,129, 0.7);
+}
+
+/* Loading states */
+.weather-loading {
+  text-align: center;
+  padding: 20px;
+  color: #f1f5f9;
+}
+
+.weather-error {
+  text-align: center;
+  padding: 20px;
+  color: #ff4081;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .current-weather-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .weather-card {
+    min-width: 160px;
+  }
 }
