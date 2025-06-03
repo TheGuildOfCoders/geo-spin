@@ -51,63 +51,29 @@ function SearchHubPage() {
       <nav className="search-nav" aria-label="Search result types navigation">
         {['facts', 'location', 'attractions', 'weather'].map((type) => (
           <button
-            key={type}
-            type="button"
-            onClick={() => handleNavClick(type)}
-            className="search-nav-button"
-            style={{
-              backgroundColor: '#334155',
-              color: '#f1f5f9',
-              borderRadius: '8px',
-              padding: '8px 16px',
-              border: 'none',
-              fontWeight: '600',
-              cursor: 'pointer',
-              boxShadow: '0 0 8px rgba(0,0,0,0.4)',
-              position: 'relative',
-              overflow: 'visible',
-              marginBottom: '12px',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'white')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#f1f5f9')}
-          >
-            {type.charAt(0).toUpperCase() + type.slice(1)}
-          </button>
+  key={type}
+  type="button"
+  onClick={() => handleNavClick(type)}
+  className="page-button"
+>
+  {type.charAt(0).toUpperCase() + type.slice(1)}
+</button>
         ))}
       </nav>
 
-      <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} style={{ display: 'flex', marginBottom: '20px' }}>
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Enter location"
-          style={{
-            flexGrow: 1,
-            padding: '10px 15px',
-            borderRadius: '8px 0 0 8px',
-            border: 'none',
-            fontSize: '1rem',
-            outline: 'none',
-          }}
-          aria-label="Location search input"
-        />
-        <button
-          type="submit"
-          disabled={isLoading}
-          style={{
-            padding: '0 20px',
-            backgroundColor: '#00bfff',
-            border: 'none',
-            borderRadius: '0 8px 8px 0',
-            color: '#002233',
-            fontWeight: '700',
-            cursor: isLoading ? 'not-allowed' : 'pointer',
-          }}
-        >
-          {isLoading ? 'Searching...' : 'Search'}
-        </button>
-      </form>
+      <form className="search-form" onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
+  <input
+    type="text"
+    value={query}
+    onChange={(e) => setQuery(e.target.value)}
+    placeholder="Enter location"
+    aria-label="Location search input"
+  />
+  <button type="submit" disabled={isLoading}>
+    {isLoading ? 'Searching...' : 'Search'}
+  </button>
+</form>
+
 
       {isLoading && (
         <p style={{ textAlign: 'center', color: '#00bfff', fontWeight: '600' }}>

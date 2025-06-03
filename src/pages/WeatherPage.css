@@ -1,4 +1,4 @@
-/* Main Container (unchanged) */
+/* Main Container */
 .weather-page-wrapper {
   border: 6px solid;
   border-image: linear-gradient(to right, #ff4081, #00e5ff, #ffd740) 1;
@@ -12,13 +12,14 @@
   color: #f1f5f9;
 }
 
-/* Current Weather Section - New */
-.current-weather {
+/* Current Weather Section (enlarged and centered) */
+.current-weather-section {
   background-color: #334155;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  border-radius: 12px;
+  padding: 32px;
+  margin: 24px auto;
+  max-width: 900px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 .current-weather-header {
@@ -34,9 +35,9 @@
 }
 
 .weather-icon-lg {
-  width: 64px;
-  height: 64px;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  width: 128px;
+  height: 128px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 .weather-details {
@@ -44,36 +45,44 @@
   padding-top: 12px;
 }
 
-/* Forecast Section - Enhanced */
+/* Forecast Section (stacked below current weather) */
 .forecast-header {
   margin: 24px 0 12px 0;
   font-size: 1.25rem;
 }
 
-/* Existing .weather-cards kept identical */
-.weather-cards {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: visible;
-  gap: 16px;
+.forecast-section {
+  margin: 32px auto;
+  max-width: 1200px;
   padding: 16px 0;
 }
 
-/* Existing .weather-card styles preserved */
+/* Forecast Cards */
+.weather-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+/* Individual Forecast Card */
 .weather-card {
   background-color: #334155;
   color: #f1f5f9;
   border-radius: 8px;
   padding: 12px;
   min-width: 200px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   flex: 0 0 auto;
   transition: transform 0.2s;
 }
 
 .weather-card:hover {
   transform: scale(1.05);
+  box-shadow: 0 0 12px 3px rgba(64, 175, 255, 0.7);
 }
 
 .weather-card h4 {
@@ -93,10 +102,10 @@
   height: 48px;
   margin: 8px auto;
   display: block;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
-/* Temperature highlights in cards */
+/* Temperature highlights */
 .temp-high {
   color: #ffd740;
 }
@@ -105,7 +114,7 @@
   color: #00e5ff;
 }
 
-/* Input styles (unchanged) */
+/* Input styles */
 label input {
   margin-left: 8px;
   padding: 8px 12px;
@@ -116,10 +125,10 @@ label input {
 }
 
 label input:focus {
-  box-shadow: 0 0 8px 2px rgba(255,64,129, 0.7);
+  box-shadow: 0 0 8px 2px rgba(255, 64, 129, 0.7);
 }
 
-/* Loading states */
+/* Loading and error messages */
 .weather-loading {
   text-align: center;
   padding: 20px;
@@ -139,8 +148,79 @@ label input:focus {
     align-items: flex-start;
     gap: 8px;
   }
-  
+
   .weather-card {
     min-width: 160px;
+  }
+}
+
+/* Search Form Styling */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.search-form input {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background-color: #334155;
+  color: #f1f5f9;
+  width: 250px;
+}
+
+.search-form button {
+  position: relative;
+  background: #252540;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  z-index: 0;
+  transition: transform 0.2s ease;
+  overflow: visible;
+}
+
+.search-form button:hover {
+  transform: scale(1.05);
+   box-shadow: 0 0 12px 3px rgba(64, 175, 255, 0.7);
+}
+
+.search-form button::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 15px;
+  padding: 3px;
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorderMove 8s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+/* Gradient Animation for Buttons */
+@keyframes gradientBorderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }

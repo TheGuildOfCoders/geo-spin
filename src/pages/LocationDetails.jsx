@@ -89,14 +89,16 @@ function LocationDetails() {
     <div className="location-details-page">
       <h2>Search for a Location</h2>
       <form onSubmit={handleSearch} className="location-search-form">
-        <input
-          type="text"
-          placeholder="Enter a place..."
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-        />
-        <button type="submit">🔍</button>
-      </form>
+  <input
+    type="text"
+    placeholder="Enter a place..."
+    value={searchInput}
+    onChange={(e) => setSearchInput(e.target.value)}
+    className="search-input"
+  />
+  <button type="submit" className="search-button">🔍 Search</button>
+</form>
+
 
       {loading && <p>Loading location data...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}

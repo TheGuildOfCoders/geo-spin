@@ -16,7 +16,6 @@ const WeatherPage = ({ searchTerm }) => {
       setInputValue(trimmed);
       setLocation(trimmed);
     } else {
-      // If no location from route or searchTerm, default to a sensible value
       setInputValue('New York');
       setLocation('New York');
     }
@@ -40,42 +39,40 @@ const WeatherPage = ({ searchTerm }) => {
   };
 
   return (
-    <div className="weather-page-wrapper">
-      <div className="weather-page">
-        <h2>Weather Forecast</h2>
+  <div className="weather-page-wrapper">
+    <div className="weather-page">
+      <h2>Weather Forecast</h2>
 
-        <label>
-          Enter location:
-          <input
-            type="text"
-            value={inputValue}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            placeholder="City, address, etc."
-          />
-        </label>
+      <div className="search-form">
+        <input
+          type="text"
+          value={inputValue}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          placeholder="City, address, etc."
+        />
         <button onClick={handleSearch}>Search</button>
-
-        {location ? ( // Only render weather components if a location is set
-          <>
-            <div className="current-weather-container">
-              {/* This Weather component will fetch and display current weather */}
-              <Weather location={location} />
-            </div>
-            <div className="forecast-section">
-              <h3>5-Day Forecast</h3>
-              <div className="weather-cards">
-                {/* This Weather component will fetch and display only the forecast */}
-                <Weather location={location} showForecastOnly />
-              </div>
-            </div>
-          </>
-        ) : (
-          <p>Please enter a location to view weather information.</p>
-        )}
       </div>
-    </div>
-  );
-};
 
+      {location ? (
+        <>
+          <div className="current-weather-section">
+            <Weather location={location} />
+          </div>
+
+          <div className="forecast-section">
+            <h3>5-Day Forecast</h3>
+            <div className="weather-cards">
+              <Weather location={location} showForecastOnly />
+            </div>
+          </div>
+        </>
+      ) : (
+        <p>Please enter a location to view weather information.</p>
+      )}
+    </div>
+  </div>
+);
+
+}
 export default WeatherPage;

@@ -61,7 +61,7 @@ function Weather({ location = "New York", showForecastOnly = false }) {
               <img
                 src={`https://www.weatherbit.io/static/img/icons/${day.icon}.png`}
                 alt={day.condition}
-                className="weather-icon"
+                className="weather-icon-1g"
               />
               <p>High: {day.maxTemp}°C</p>
               <p>Low: {day.minTemp}°C</p>
@@ -86,7 +86,7 @@ function Weather({ location = "New York", showForecastOnly = false }) {
             <img
               src={`https://www.weatherbit.io/static/img/icons/${currentWeather.icon}.png`}
               alt={currentWeather.condition}
-              className="weather-icon"
+              className="weather-icon-1g"
             />
           </div>
         </>

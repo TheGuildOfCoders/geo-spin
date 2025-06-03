@@ -110,12 +110,22 @@
 /* ===============================
    Icon Links in Footer
    =============================== */
+/* ===============================
+   Icon Links in Footer (Adjusted)
+   =============================== */
 .sidebar-icons a {
     color: #f4f1de;
     text-decoration: none;
-    transition: transform 0.2s ease; /* 🎞 Smooth scaling effect */
+    transition: transform 0.2s ease;
+    font-size: 0.95rem;      /* 🔽 Smaller font size */
+    padding: 4px 6px;        /* 🔽 Reduced horizontal padding */
+    max-width: 120px;        /* 🧱 Prevents overflow */
+    overflow: hidden;        /* ✂️ Hide overflow text if needed */
+    text-overflow: ellipsis; /* … if text is too long */
+    white-space: nowrap;     /* 🔒 Keep it in one line */
 }
 
 .sidebar-icons a:hover {
-    transform: scale(1.2); /* 🔍 Slight zoom on hover */
+    transform: scale(1.1); /* 🔍 Slight zoom on hover */
 }
+

@@ -1,51 +1,210 @@
 /* SearchResultsPage.css */
 
 .search-results-container {
-    background-color: #002233;
-    color: #f1f1f1;
-    padding: 30px;
-    border-radius: 10px;
-    max-width: 900px;
-    margin: 0 auto;
-    margin-top: 40px;
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.2);
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: 40px 50px;
+  border-radius: 12px;
+  max-width: 1100px;
+  width: 90%;
+  margin: 40px auto;
+  border: 6px solid;
+  border-image: linear-gradient(to right, #ff4081, #00e5ff, #ffd740) 1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .search-results-container h2 {
-    color: #00bfff;
-    margin-bottom: 20px;
-    font-size: 2em;
-    text-align: center;
+  color: #ffd740;
+  margin-bottom: 20px;
+  font-size: 2em;
+  text-align: center;
 }
 
+/* List container */
 .search-results-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
+/* Individual result item with animated glowing border */
 .search-result-item {
-    background-color: #003355;
-    padding: 20px;
-    border-radius: 8px;
-    transition: transform 0.2s, box-shadow 0.3s;
-    cursor: pointer;
+  background-color: #334155;
+  padding: 20px;
+  border-radius: 10px;
+  color: #f1f5f9;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  z-index: 0;
+}
+
+.search-result-item::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 12px;
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorder 8s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  z-index: -1;
 }
 
 .search-result-item:hover {
-    transform: scale(1.02);
-    box-shadow: 0 0 12px #00bfff;
-    background-color: #004466;
+  transform: scale(1.02);
+  background-color: #3b475e;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
 }
 
+/* Title and description */
 .search-result-title {
-    font-size: 1.5em;
-    font-weight: bold;
-    color: #00ffff;
-    margin-bottom: 5px;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #00e5ff;
+  margin-bottom: 6px;
 }
 
 .search-result-description {
-    font-size: 1em;
-    color: #d0d0d0;
+  font-size: 1em;
+  color: #d0d0d0;
+}
+
+/* Animation for glowing border */
+@keyframes gradientBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-results-container {
+    padding: 20px;
+  }
+
+  .search-result-item {
+    padding: 16px;
+  }
+}
+
+/* Search Form */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.search-form input {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background-color: #334155;
+  color: #f1f5f9;
+  width: 250px;
+}
+
+/* Search Button */
+.search-form button {
+  position: relative;
+  background: #252540; /* dark background */
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  z-index: 0;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+  overflow: visible;
+}
+
+.search-form button:hover {
+  color: yellow;
+  background-color: transparent;
+  transform: scale(1.05);
+}
+
+.search-form button:hover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 12px;
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorderMove 8s ease infinite;
+  z-index: -1;
+}
+
+/* Page buttons (Attractions, Facts, Locations, etc.) */
+.page-button {
+  position: relative;
+  background: #252540; /* dark background */
+  color: white;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.25rem; /* larger font */
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  margin: 0 8px;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+  overflow: visible;
+  user-select: none;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.page-button:hover {
+  color: black;
+  background-color: transparent;
+  transform: scale(1.1);
+}
+
+.page-button:hover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 14px;
+  background: linear-gradient(270deg, #ff4081, #00e5ff, #ffd740, #ff4081);
+  background-size: 600% 600%;
+  animation: gradientBorderMove 8s ease infinite;
+  z-index: -1;
+}
+
+/* Highlight low and high temperatures */
+.temp-high {
+  color: #ffb347; /* warm yellow-orange */
+  font-weight: bold;
+}
+
+.temp-low {
+  color: #81d4fa; /* light blue */
+  font-weight: bold;
+}
+
+/* Gradient animation keyframes */
+@keyframes gradientBorderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }

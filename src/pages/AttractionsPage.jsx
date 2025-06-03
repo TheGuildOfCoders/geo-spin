@@ -83,14 +83,16 @@ const AttractionsPage = () => {
 
       {/* 🔎 Search form for user to input a place */}
       <form onSubmit={handleSearch} className="location-search-form">
-        <input
-          type="text"
-          placeholder="Enter a place..."
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-        />
-        <button type="submit">🔍</button>
-      </form>
+  <input
+    type="text"
+    placeholder="Enter a place..."
+    value={searchInput}
+    onChange={(e) => setSearchInput(e.target.value)}
+    className="search-input"
+  />
+  <button type="submit" className="search-button">🔍 Search</button>
+</form>
+
 
       {/* ⚠️ Display error if data fetch fails */}
       {error && <p style={{ color: 'red' }}>{error}</p>}
