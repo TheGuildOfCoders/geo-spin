@@ -1,139 +1,226 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🌍 GeoSpin
 
-Currently, two official plugins are available:
+> Explore the world through an interactive globe.  
+> Discover weather, attractions, travel facts, and resources — all in one immersive experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## ✨ Project Overview
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**GeoSpin** is a full-stack travel exploration application that allows users to interact with a 3D globe, search destinations, and retrieve real-time travel data.
 
+Users can:
 
-# geo-spin
+- Rotate and click an interactive globe 🌎
+- Search for destinations by name 🔎
+- View current weather conditions ☀️
+- Explore attractions and activities 🎟️
+- Read interesting facts about locations 📚
+- Access external travel resources ✈️
+- Save favorite destinations ❤️
 
-## **User Stories:**
-*User Story 1:* Explore via Interactive Globe
-As a user,
- I want to rotate and click on a globe to select a location,
- so that I can view information like current weather, tourist attractions, and interesting facts about that place.
+GeoSpin combines engaging UI design with structured domain modeling and API integration to create a dynamic travel experience.
 
-*User Story 2:* Navigate with Sidebar Menu
-As a user,
- I want to use the sidebar to filter between Home, Weather, Attractions, and Facts,
- so that I can view only the type of information I’m interested in or see a “No info found” message when unavailable.
+---
 
+# 🧑‍💻 User Stories
 
-*User Story 3:* Search by Location Name
-As a user,
- I want to use a search bar to look up a specific location by name,
- so that I can get the same details (weather, attraction, fact) without using the globe.
+### 🌎 Interactive Globe Exploration
+As a user,  
+I want to rotate and click on a globe to select a location,  
+so that I can view weather, attractions, and interesting facts.
 
-*User Story 4:* Access External Travel Resources
-As a user,
- I want to see links to external travel sites when viewing location info,
- so that I can explore travel options or plan trips more easily.
+### 🗂 Sidebar Navigation
+As a user,  
+I want to filter between Home, Weather, Attractions, and Facts,  
+so that I can focus on the type of information I want.
 
-*User Story 5:* Learn About the App and Its Tech
-As a user,
- I want to navigate to an About page and see a footer with GitHub, LinkedIn, and logos of the programming languages used,
- so that I understand who built the app and what technologies were involved.
+### 🔎 Search by Location
+As a user,  
+I want to search for a destination by name,  
+so that I can retrieve the same information without using the globe.
 
-## **Domain Modeling**
-1. Core App Concept Summary
-**Goal:** Build a travel globe app that fetches travel-related info using public APIs and displays interactive globe-based features (e.g., weather, destination info, travel ideas).
- **Tech Stack:** React (Bootstrap for UI), external APIs (weather, destinations, etc.), backend (Node.js + Express )
+### 🔗 External Travel Resources
+As a user,  
+I want links to travel resources,  
+so I can plan trips more easily.
 
- 2. Domain Model: Main Entities
-*Useren*
-id: String (UUID)
-username: String
-email: String
-preferences: Object (e.g., preferred climate, interests)
-favorites: Array of Destination IDs
-recentSearches: Array of Search objects
+### 👨‍💻 About Page
+As a user,  
+I want to see information about the developer and technologies used,  
+so I understand who built the app and how.
 
+---
 
-*Destination*
-id: String
-name: String
-country: String
-region: String
-coordinates: Object (lat, long)
-description: String
-tags: Array (e.g., beach, mountain, city)
-weather: Object (temp, humidity, etc.)
-travelTips: String
+# 🏗 Architecture Overview
 
+## 🖥 Frontend
+- React
+- Bootstrap (UI styling)
+- Interactive Globe Component
+- Sidebar Navigation
+- Search Component
+- Dynamic Weather & Attractions Rendering
 
-*Search*
-id: String
-userId: String 
-query: String
-date: Date
-results: Array of Destination IDs
+## ⚙ Backend
+- Node.js
+- Express.js
+- RESTful API Endpoints
+- Middleware for external API formatting
 
+## 🌐 External APIs
+- Weather APIs (e.g., OpenWeather)
+- Travel & Destination APIs
+- Country Data APIs
 
-*Weather*
-id: String
-locationId: String
-temperature: Number
-condition: String
-forecast: Array (next few days)
-retrievedAt: Date
+---
 
+# 📊 Domain Modeling
 
-*Activity / Attraction*
-id: String
-destinationId: String
-name: String
-type: String (e.g., Museum, Hiking, Market)
-description: String
-costEstimate: Number
+## 🧍 User
+- id
+- username
+- email
+- preferences
+- favorites
+- recentSearches
 
-TravelAPI (External Data Reference)
-Source: e.g., Travel Briefing, OpenWeather, REST Countries
-Data includes: weather, visa requirements, safety, currency, etc.
+## 🌍 Destination
+- id
+- name
+- country
+- region
+- coordinates (lat, long)
+- description
+- tags
+- weather
+- travelTips
 
- 3. Entity Relationships
-User ↔ Search: One-to-Many
-User ↔ Favorites Destinations: Many-to-Many
-Search ↔ Destination: Many-to-Many
-Destination ↔ Weather: One-to-One
-Destination ↔ Activity: One-to-Many
+## 🔎 Search
+- id
+- userId
+- query
+- date
+- results
 
- 4. Frontend-to-Backend Connection
-*Globe Map UI (Frontend):*
-Connects to: Destination (location, name, coordinates)
-Displays: real-time Weather, click-to-view Activity list
+## 🌦 Weather
+- id
+- locationId
+- temperature
+- condition
+- forecast
+- retrievedAt
 
-*Search Bar (Frontend):*
-Posts to: /search endpoint
-Receives: List of Destination matches
+## 🎟 Activity / Attraction
+- id
+- destinationId
+- name
+- type
+- description
+- costEstimate
 
-*Navbar Options:*
-Weather Checker → /weather/:destinationId
-Explore Activities → /activities/:destinationId
-My Favorites → /users/:userId/favorites
+---
 
-*API Middleware (Backend):*
-\external API calls into backend entities (e.g., format weather or destination info for frontend)
+# 🔗 Entity Relationships
 
- 5. Methods / Functions Overview
-*Backend*
-getDestinationsByTag(tag)
-getDestinationDetails(id)
-getWeatherByDestination(id)
-getUserFavorites(userId)
-addFavorite(userId, destinationId)
-searchDestinations(query)
-getActivities(destinationId)
+- User → Search (One-to-Many)
+- User ↔ Favorites (Many-to-Many)
+- Search ↔ Destination (Many-to-Many)
+- Destination → Weather (One-to-One)
+- Destination → Activities (One-to-Many)
 
-*Frontend*
-handleSearchInputChange()
-handleGlobeClick(destinationId)
-fetchWeather(destinationId)
-addToFavorites(destinationId)
-loadActivities(destinationId)
+---
+
+# 🔄 Application Flow
+
+### 🌎 Globe Interaction
+User clicks globe →  
+Frontend fetches destination →  
+Backend retrieves weather + activities →  
+UI updates dynamically.
+
+### 🔎 Search Flow
+User enters location →  
+POST `/search` →  
+Backend returns matching destinations →  
+Frontend displays results.
+
+### 📌 Navigation Endpoints
+
+- `/weather/:destinationId`
+- `/activities/:destinationId`
+- `/users/:userId/favorites`
+- `/search`
+
+---
+
+# 🧠 Core Backend Methods
+
+- getDestinationsByTag(tag)
+- getDestinationDetails(id)
+- getWeatherByDestination(id)
+- getUserFavorites(userId)
+- addFavorite(userId, destinationId)
+- searchDestinations(query)
+- getActivities(destinationId)
+
+---
+
+# 🎯 Key Features
+
+- Interactive globe-based exploration
+- Real-time weather integration
+- Dynamic attraction loading
+- External travel resources
+- Search functionality
+- Favorites system
+- Modular backend API structure
+- Clean React component architecture
+
+---
+
+# 🚀 Future Enhancements
+
+- Authentication system
+- Saved itineraries
+- User preference filtering
+- Caching weather responses
+- Mobile responsiveness improvements
+- Map layer toggle (satellite / terrain)
+
+---
+
+# 🛠 Tech Stack Summary
+
+| Layer      | Technology |
+|------------|------------|
+| Frontend   | React + Bootstrap |
+| Backend    | Node.js + Express |
+| APIs       | Weather + Travel APIs |
+| Architecture | RESTful Services |
+| Modeling   | Structured Domain Entities |
+
+---
+
+# 🎨 Design Philosophy
+
+GeoSpin was designed to:
+
+- Be intuitive and immersive  
+- Prioritize clean UI separation  
+- Maintain scalable backend structure  
+- Follow clear domain modeling principles  
+- Separate frontend and backend responsibilities  
+
+---
+
+# 👨‍💻 Author
+
+Jason Timm  
+
+---
+
+## 🌟 GeoSpin
+
+Explore. Discover. Spin the world.
