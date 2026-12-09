@@ -1,226 +1,45 @@
+# 🌍 GeoSpin — Interactive Travel Explorer
 
-# 🌍 GeoSpin
+**Explore. Discover. Go beyond.**
 
-> Explore the world through an interactive globe.  
-> Discover weather, attractions, travel facts, and resources — all in one immersive experience.
+React · Vite · Three.js · Leaflet · Express · REST APIs
 
----
+GeoSpin combines interactive 3D geography with destination search, weather forecasts, maps, attractions and travel facts. It demonstrates responsive UI development, asynchronous data loading and server-side API integration.
 
-## ✨ Project Overview
+## Features
 
-**GeoSpin** is a full-stack travel exploration application that allows users to interact with a 3D globe, search destinations, and retrieve real-time travel data.
+- Interactive globe with reverse geocoding and destination links
+- Shared destination routes for weather, maps, attractions and facts
+- Current weather and five-day forecast with Celsius/Fahrenheit controls
+- Responsive navy and teal interface with keyboard focus and reduced-motion styling
+- Server-side provider credentials, bounded caches and request timeouts
 
-Users can:
+## Architecture
 
-- Rotate and click an interactive globe 🌎
-- Search for destinations by name 🔎
-- View current weather conditions ☀️
-- Explore attractions and activities 🎟️
-- Read interesting facts about locations 📚
-- Access external travel resources ✈️
-- Save favorite destinations ❤️
+React client → Express API → Geoapify and Weatherbit. Wikipedia supplies travel facts and attractions; OpenStreetMap provides map tiles.
 
-GeoSpin combines engaging UI design with structured domain modeling and API integration to create a dynamic travel experience.
+[Backend repository](https://github.com/TheGuildOfCoders/geo-spin-server)
 
----
+## Local setup
 
-# 🧑‍💻 User Stories
+Use Node.js 20+ and npm. Check out the modernization branch in both repositories before testing.
 
-### 🌎 Interactive Globe Exploration
-As a user,  
-I want to rotate and click on a globe to select a location,  
-so that I can view weather, attractions, and interesting facts.
+1. Configure the backend using its .env.example and start it on port 3001.
+2. In the frontend, run:
 
-### 🗂 Sidebar Navigation
-As a user,  
-I want to filter between Home, Weather, Attractions, and Facts,  
-so that I can focus on the type of information I want.
+```bash
+npm ci
+npm run dev
+```
 
-### 🔎 Search by Location
-As a user,  
-I want to search for a destination by name,  
-so that I can retrieve the same information without using the globe.
+Vite proxies /api to localhost:3001. For deployment set VITE_API_BASE_URL to the backend origin, configure backend CLIENT_ORIGINS, and enable SPA route fallback on the frontend host.
 
-### 🔗 External Travel Resources
-As a user,  
-I want links to travel resources,  
-so I can plan trips more easily.
+```bash
+npm run build
+```
 
-### 👨‍💻 About Page
-As a user,  
-I want to see information about the developer and technologies used,  
-so I understand who built the app and how.
+## Review notes
 
----
+The modernization requires live API credentials and browser testing. Favorites, authentication, automated integration tests and Pexels image proxy are future enhancements. Rotate previously exposed provider credentials; never commit environment files.
 
-# 🏗 Architecture Overview
-
-## 🖥 Frontend
-- React
-- Bootstrap (UI styling)
-- Interactive Globe Component
-- Sidebar Navigation
-- Search Component
-- Dynamic Weather & Attractions Rendering
-
-## ⚙ Backend
-- Node.js
-- Express.js
-- RESTful API Endpoints
-- Middleware for external API formatting
-
-## 🌐 External APIs
-- Weather APIs (e.g., OpenWeather)
-- Travel & Destination APIs
-- Country Data APIs
-
----
-
-# 📊 Domain Modeling
-
-## 🧍 User
-- id
-- username
-- email
-- preferences
-- favorites
-- recentSearches
-
-## 🌍 Destination
-- id
-- name
-- country
-- region
-- coordinates (lat, long)
-- description
-- tags
-- weather
-- travelTips
-
-## 🔎 Search
-- id
-- userId
-- query
-- date
-- results
-
-## 🌦 Weather
-- id
-- locationId
-- temperature
-- condition
-- forecast
-- retrievedAt
-
-## 🎟 Activity / Attraction
-- id
-- destinationId
-- name
-- type
-- description
-- costEstimate
-
----
-
-# 🔗 Entity Relationships
-
-- User → Search (One-to-Many)
-- User ↔ Favorites (Many-to-Many)
-- Search ↔ Destination (Many-to-Many)
-- Destination → Weather (One-to-One)
-- Destination → Activities (One-to-Many)
-
----
-
-# 🔄 Application Flow
-
-### 🌎 Globe Interaction
-User clicks globe →  
-Frontend fetches destination →  
-Backend retrieves weather + activities →  
-UI updates dynamically.
-
-### 🔎 Search Flow
-User enters location →  
-POST `/search` →  
-Backend returns matching destinations →  
-Frontend displays results.
-
-### 📌 Navigation Endpoints
-
-- `/weather/:destinationId`
-- `/activities/:destinationId`
-- `/users/:userId/favorites`
-- `/search`
-
----
-
-# 🧠 Core Backend Methods
-
-- getDestinationsByTag(tag)
-- getDestinationDetails(id)
-- getWeatherByDestination(id)
-- getUserFavorites(userId)
-- addFavorite(userId, destinationId)
-- searchDestinations(query)
-- getActivities(destinationId)
-
----
-
-# 🎯 Key Features
-
-- Interactive globe-based exploration
-- Real-time weather integration
-- Dynamic attraction loading
-- External travel resources
-- Search functionality
-- Favorites system
-- Modular backend API structure
-- Clean React component architecture
-
----
-
-# 🚀 Future Enhancements
-
-- Authentication system
-- Saved itineraries
-- User preference filtering
-- Caching weather responses
-- Mobile responsiveness improvements
-- Map layer toggle (satellite / terrain)
-
----
-
-# 🛠 Tech Stack Summary
-
-| Layer      | Technology |
-|------------|------------|
-| Frontend   | React + Bootstrap |
-| Backend    | Node.js + Express |
-| APIs       | Weather + Travel APIs |
-| Architecture | RESTful Services |
-| Modeling   | Structured Domain Entities |
-
----
-
-# 🎨 Design Philosophy
-
-GeoSpin was designed to:
-
-- Be intuitive and immersive  
-- Prioritize clean UI separation  
-- Maintain scalable backend structure  
-- Follow clear domain modeling principles  
-- Separate frontend and backend responsibilities  
-
----
-
-# 👨‍💻 Author
-
-Jason Timm  
-
----
-
-## 🌟 GeoSpin
-
-Explore. Discover. Spin the world.
+Built by The Guild of Coders.
