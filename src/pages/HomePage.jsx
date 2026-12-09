@@ -1,25 +1,4 @@
-import React from 'react'; 
-import GlobeComponent from '../components/Globe';  // 3D globe visualization component
-import './HomePage.css'; // Styles specific to the home page, including animations
-
-function HomePage() {
-  return (
-    // 🏠 Main container for the homepage content
-    <div className="home-container">
-      
-      {/* 
-        ✨ Animated heading welcoming users to the app.
-        Animation is controlled via CSS class "animated-heading" in HomePage.css 
-      */}
-      <h1 className="animated-heading">Welcome to GeoSpin</h1>
-      
-      {/* 
-        🌍 Embeds an interactive globe component,
-        likely rendering countries, locations, or other geography-related visuals 
-      */}
-      <GlobeComponent />
-    </div>
-  );
-}
-
-export default HomePage;
+import {useState} from 'react';
+import {Link,useNavigate} from 'react-router-dom';
+import Globe from '../components/Globe';
+export default function HomePage(){const [query,setQuery]=useState('');const navigate=useNavigate();return <div className="home-container"><section className="hero"><div className="hero-copy"><p className="eyebrow">THE WORLD AWAITS</p><h1>Explore.<br/>Discover.<br/><span>Go beyond.</span></h1><p>Discover destinations, local weather, maps and remarkable places around the world.</p><form className="destination-search" onSubmit={e=>{e.preventDefault();if(query.trim())navigate('/search/'+encodeURIComponent(query.trim())+'/weather')}}><input aria-label="Destination" placeholder="Try Tokyo or Portland" value={query} onChange={e=>setQuery(e.target.value)} required/><button>Explore →</button></form><div className="quick-destinations">{['Tokyo','Portland','Bangkok','Paris'].map(city=><Link key={city} to={'/search/'+city+'/weather'}>{city}</Link>)}</div></div><Globe/></section><section className="feature-grid" aria-label="Discover features">{[['/weather','01','Live weather','Current conditions and forecasts'],['/attractions','02','Attractions','Discover remarkable places'],['/facts','03','Travel facts','Learn about the world']].map(([url,num,title,desc])=><Link className="feature-card" key={url} to={url}><span className="eyebrow">{num}</span><h2>{title} ↗</h2><p>{desc}</p></Link>)}</section></div>}
