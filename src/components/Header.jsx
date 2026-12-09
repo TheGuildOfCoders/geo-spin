@@ -1,15 +1,2 @@
-import React from 'react';
-import './Header.css';
-
-function Header() {
-  return (
-    <header className="header">
-      <div className="logo-section">
-        <img src="/gs-logo.png" alt="GeoSpin Logo" className="logo" />
-      </div>
-      <h1 className="tagline">Explore your world!</h1>
-    </header>
-  );
-}
-
-export default Header;
+import { Link } from 'react-router-dom';
+export default function Header(){return <header className="header"><Link className="brand" to="/"><img src={import.meta.env.BASE_URL+'gs-logo.png'} alt="" width="48" height="48"/><span>GeoSpin</span></Link><span className="tagline">Your world, within reach.</span><a className="header-source" href="https://github.com/TheGuildOfCoders/geo-spin" target="_blank" rel="noreferrer">Source code ↗</a></header>}

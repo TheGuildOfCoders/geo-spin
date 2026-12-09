@@ -35,9 +35,9 @@ const placeholderFacts = [
   }
 ];
 
-const FactsPage = () => {
-  const [searchInput, setSearchInput] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
+const FactsPage = ({initialQuery = ''}) => {
+  const [searchInput, setSearchInput] = useState(initialQuery);
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
   const [facts, setFacts] = useState(placeholderFacts);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);

@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import './AttractionsPage.css';
 
-const AttractionsPage = () => {
+const AttractionsPage = ({initialQuery = ''}) => {
   // 🔍 Input for the location entered by user
-  const [searchInput, setSearchInput] = useState('');
+  const [searchInput, setSearchInput] = useState(initialQuery);
 
   // 🔁 Actual search query sent to Wikipedia (default is a general term)
-  const [query, setQuery] = useState('famous tourist attractions');
+  const [query, setQuery] = useState(initialQuery ? initialQuery + ' tourist attractions' : 'famous tourist attractions');
 
   // 🗺 Data returned from Wikipedia about attractions
   const [attractions, setAttractions] = useState([]);
@@ -75,7 +75,7 @@ const AttractionsPage = () => {
   ];
 
   // 🧠 Decide which cards to show: loading placeholders or real content
-  const cardsToRender = loading ? placeholderCards : (attractions.length > 0 ? attractions : placeholderCards);
+  const cardsToRender = loading ? placeholderCards : attractions;
 
   return (
     <div className="attractions-page">
@@ -97,7 +97,7 @@ const AttractionsPage = () => {
       {/* ⚠️ Display error if data fetch fails */}
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
-      {/* 🧱 Grid/list of attraction cards */}
+      {!loading && !error && !attractions.length && <p>No attractions found. Try another destination.</p>}
       <div className="attractions-list">
         {cardsToRender.map((item, index) => (
           <div key={item.pageid || item.title + index} className="attraction-card">
