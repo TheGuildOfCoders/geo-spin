@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom';
 import {WebGLRenderer,Scene,AmbientLight,DirectionalLight,PerspectiveCamera,Raycaster,Vector2} from 'three';
 import {TrackballControls} from 'three/examples/jsm/controls/TrackballControls.js';
 import ThreeGlobe from 'three-globe';
+import SaveDestination from './SaveDestination';
 import {findLocation} from '../api/weather';
 export default function Globe(){
  const host=useRef(null);const [place,setPlace]=useState(null);const [status,setStatus]=useState('Drag to rotate · Click a destination');const [failed,setFailed]=useState(false);
@@ -18,5 +19,5 @@ export default function Globe(){
  renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointerup',click);
  return()=>{alive=false;request?.abort();cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointerup',click);scene.traverse(o=>{o.geometry?.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.filter(Boolean).forEach(m=>{Object.values(m).forEach(v=>{if(v?.isTexture)v.dispose()});m.dispose()})});renderer.dispose();renderer.domElement.remove()};
  },[]);
- return <div className="globe-wrapper"><div ref={host} className="globe-container" aria-hidden="true"/>{failed&&<p>3D globe unavailable. Use the destination search instead.</p>}<p className="globe-status" role="status">{status}</p>{place&&<div className="destination-panel"><strong>{place.name||place.country}</strong><Link to={'/search/'+encodeURIComponent(place.city||place.name||place.country)+'/weather'}>Explore destination →</Link></div>}</div>
+ return <div className="globe-wrapper"><div ref={host} className="globe-container" aria-hidden="true"/>{failed&&<p>3D globe unavailable. Use the destination search instead.</p>}<p className="globe-status" role="status">{status}</p>{place&&<div className="destination-panel"><strong>{place.name||place.country}</strong><SaveDestination name={place.name||place.city||place.country}/><Link to={'/search/'+encodeURIComponent(place.city||place.name||place.country)+'/weather'}>Explore destination →</Link></div>}</div>
 }

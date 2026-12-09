@@ -1,0 +1,1 @@
+export default function LoadingState({label='Loading destination guide…'}){return <div className="loading-state" role="status"><span className="loading-indicator" aria-hidden="true"/><p>{label}</p></div>}
