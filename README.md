@@ -12,6 +12,8 @@ GeoSpin combines interactive 3D geography with destination search, weather forec
 - Shared destination routes for weather, maps, attractions and facts
 - Current model-based weather and five-day forecast with Celsius/Fahrenheit controls
 - Responsive navy and teal interface with keyboard focus and reduced-motion styling
+- Saved destinations stored locally in the browser; no account required
+- Lazy-loaded routes, globe and maps
 - Server-side provider credentials, bounded caches and request timeouts
 
 ## Architecture
@@ -36,11 +38,12 @@ Vite proxies /api to localhost:3001. For deployment set VITE_API_BASE_URL to the
 
 ```bash
 npm run build
+npm test
 ```
 
 ## Review notes
 
-The modernization requires live API credentials and browser testing. Favorites, authentication, automated integration tests and Pexels image proxy are future enhancements. Rotate previously exposed provider credentials; never commit environment files.
+The modernization requires live API credentials and browser testing. Authentication, automated integration tests and Pexels image proxy are future enhancements. Rotate previously exposed provider credentials; never commit environment files.
 
 Built by The Guild of Coders.
 
