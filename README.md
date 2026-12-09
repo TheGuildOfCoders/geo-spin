@@ -10,13 +10,13 @@ GeoSpin combines interactive 3D geography with destination search, weather forec
 
 - Interactive globe with reverse geocoding and destination links
 - Shared destination routes for weather, maps, attractions and facts
-- Current weather and five-day forecast with Celsius/Fahrenheit controls
+- Current model-based weather and five-day forecast with Celsius/Fahrenheit controls
 - Responsive navy and teal interface with keyboard focus and reduced-motion styling
 - Server-side provider credentials, bounded caches and request timeouts
 
 ## Architecture
 
-React client → Express API → Geoapify and Weatherbit. Wikipedia supplies travel facts and attractions; OpenStreetMap provides map tiles.
+React client → Express API → Geoapify and Open-Meteo. Wikipedia supplies travel facts and attractions; OpenStreetMap provides map tiles.
 
 [Backend repository](https://github.com/TheGuildOfCoders/geo-spin-server)
 
@@ -43,3 +43,5 @@ npm run build
 The modernization requires live API credentials and browser testing. Favorites, authentication, automated integration tests and Pexels image proxy are future enhancements. Rotate previously exposed provider credentials; never commit environment files.
 
 Built by The Guild of Coders.
+
+Weather data provided by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). No weather API key is required for non-commercial use.
